@@ -1,3 +1,6 @@
+import * as fs from "node:fs";
+import * as os from "node:os";
+import * as path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const axiosMocks = vi.hoisted(() => ({
@@ -12,75 +15,69 @@ vi.mock("axios", () => ({
 	},
 }));
 
-describe("readAuthConfig", () => {
-	const originalEnv = { ...process.env };
+describe("REST API client with profiles", () => {
+	const originalXdg = process.env.XDG_CONFIG_HOME;
+	let tempDir: string;
 
-	beforeEach(() => {
-		delete process.env.DOKPLOY_URL;
-		delete process.env.DOKPLOY_API_KEY;
-		delete process.env.DOKPLOY_AUTH_TOKEN;
-	});
+	beforeEach(async () => {
+		tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "dokploy-client-test-"));
+		process.env.XDG_CONFIG_HOME = tempDir;
 
-	afterEach(() => {
-		process.env = { ...originalEnv };
-		vi.restoreAllMocks();
-	});
-
-	it("should read from DOKPLOY_API_KEY env var", async () => {
-		process.env.DOKPLOY_URL = "https://test.dokploy.com";
-		process.env.DOKPLOY_API_KEY = "test-key-123";
-
-		const { readAuthConfig } = await import("../src/client.js");
-		const config = readAuthConfig();
-
-		expect(config.url).toBe("https://test.dokploy.com");
-		expect(config.token).toBe("test-key-123");
-	});
-
-	it("should read from DOKPLOY_AUTH_TOKEN env var as fallback", async () => {
-		process.env.DOKPLOY_URL = "https://test.dokploy.com";
-		process.env.DOKPLOY_AUTH_TOKEN = "auth-token-456";
-
-		const { readAuthConfig } = await import("../src/client.js");
-		const config = readAuthConfig();
-
-		expect(config.url).toBe("https://test.dokploy.com");
-		expect(config.token).toBe("auth-token-456");
-	});
-
-	it("should prefer DOKPLOY_API_KEY over DOKPLOY_AUTH_TOKEN", async () => {
-		process.env.DOKPLOY_URL = "https://test.dokploy.com";
-		process.env.DOKPLOY_API_KEY = "api-key";
-		process.env.DOKPLOY_AUTH_TOKEN = "auth-token";
-
-		const { readAuthConfig } = await import("../src/client.js");
-		const config = readAuthConfig();
-
-		expect(config.token).toBe("api-key");
-	});
-});
-
-describe("saveAuthConfig", () => {
-	it("should write config with correct structure", async () => {
-		const { saveAuthConfig } = await import("../src/client.js");
-		expect(typeof saveAuthConfig).toBe("function");
-	});
-});
-
-describe("REST API client", () => {
-	beforeEach(() => {
-		process.env.DOKPLOY_URL = "https://test.dokploy.com";
-		process.env.DOKPLOY_API_KEY = "test-key";
 		axiosMocks.create.mockReturnValue({
 			get: axiosMocks.get,
 			post: axiosMocks.post,
 		});
+
+		const { setProfile } = await import("../src/config.js");
+		setProfile("default", {
+			url: "https://test.dokploy.com",
+			token: "test-key",
+			organizationName: "Test Org",
+		});
+		setProfile("tisndai", {
+			url: "https://tisndai.dokploy.com",
+			token: "tisndai-key",
+			organizationName: "Tisndai Org",
+		});
 	});
 
-	afterEach(() => {
-		delete process.env.DOKPLOY_URL;
-		delete process.env.DOKPLOY_API_KEY;
+	afterEach(async () => {
+		const { setActiveProfile } = await import("../src/client.js");
+		setActiveProfile(undefined);
+		process.env.XDG_CONFIG_HOME = originalXdg;
+		try {
+			fs.rmSync(tempDir, { recursive: true, force: true });
+		} catch {
+			// ignore cleanup
+		}
 		vi.clearAllMocks();
+	});
+
+	it("creates client with active profile credentials", async () => {
+		const { createClient } = await import("../src/client.js");
+		createClient();
+
+		expect(axiosMocks.create).toHaveBeenCalledWith({
+			baseURL: "https://test.dokploy.com/api",
+			headers: {
+				"x-api-key": "test-key",
+				"Content-Type": "application/json",
+			},
+		});
+	});
+
+	it("supports switching profile via setActiveProfile", async () => {
+		const { createClient, setActiveProfile } = await import("../src/client.js");
+		setActiveProfile("tisndai");
+		createClient();
+
+		expect(axiosMocks.create).toHaveBeenCalledWith({
+			baseURL: "https://tisndai.dokploy.com/api",
+			headers: {
+				"x-api-key": "tisndai-key",
+				"Content-Type": "application/json",
+			},
+		});
 	});
 
 	it("sends GET parameters to the REST endpoint", async () => {

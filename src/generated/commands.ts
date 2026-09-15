@@ -2099,6 +2099,7 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--randomize', 'randomize')
 		.option('--isolatedDeployment', 'isolatedDeployment')
 		.option('--isolatedDeploymentsVolume', 'isolatedDeploymentsVolume')
+		.option('--pullImages', 'pullImages')
 		.option('--triggerType <value>', 'triggerType (push, tag)')
 		.option('--composeStatus <value>', 'composeStatus (idle, running, done, error)')
 		.option('--icon <value>', 'icon')
@@ -2120,6 +2121,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["randomize"] != null) opts["randomize"] = opts["randomize"] === true || opts["randomize"] === "true";
 			if (opts["isolatedDeployment"] != null) opts["isolatedDeployment"] = opts["isolatedDeployment"] === true || opts["isolatedDeployment"] === "true";
 			if (opts["isolatedDeploymentsVolume"] != null) opts["isolatedDeploymentsVolume"] = opts["isolatedDeploymentsVolume"] === true || opts["isolatedDeploymentsVolume"] === "true";
+			if (opts["pullImages"] != null) opts["pullImages"] = opts["pullImages"] === true || opts["pullImages"] === "true";
 			const data = await apiPost("compose.update", opts);
 			if (jsonOutput) {
 				console.log(JSON.stringify(data, null, 2));

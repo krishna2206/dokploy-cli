@@ -136,7 +136,7 @@ export function describeError(err: unknown): FriendlyError {
 					"Your API key was rejected. Create a new one in the Dokploy dashboard,",
 				);
 				hints.push(
-					"then run: dokploy auth --url <server-url> --token <api-key>",
+					"then run: dokploy auth <profile> --url <server-url> --token <api-key>",
 				);
 			} else if (status === 403) {
 				hints.push("This API key's user does not have access to this action.");
@@ -189,8 +189,9 @@ export function printFriendlyError(error: FriendlyError): void {
 // Outside a terminal, print exactly what the CLI always printed.
 export function printError(err: unknown): void {
 	if (!canAnimate()) {
-		const message = err instanceof Error ? err.message : String(err);
-		console.error(chalk.red(message));
+		const { title, status, details } = describeError(err);
+		const head = status ? `${title} (${status})` : title;
+		console.error(chalk.red([head, ...details].join("\n")));
 		return;
 	}
 	if (presentError(getCurrentEndpoint(), err, (line) => console.error(line))) {

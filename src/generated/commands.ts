@@ -2,20 +2,8 @@
 // Run: npx tsx scripts/generate.ts
 
 import type { Command } from "commander";
-import chalk from "chalk";
 import { apiPost, apiGet } from "../client.js";
-
-function printOutput(data: unknown) {
-	if (data === null || data === undefined) {
-		console.log(chalk.green("OK"));
-		return;
-	}
-	if (typeof data === "string") {
-		console.log(data);
-		return;
-	}
-	console.log(JSON.stringify(data, null, 2));
-}
+import { render } from "../ui/render.js";
 
 export function registerGeneratedCommands(program: Command) {
 	const g_admin = program.command('admin').description('admin commands');
@@ -29,11 +17,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("admin.setupMonitoring", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "admin.setupMonitoring", method: "post" });
 		});
 	const g_ai = program.command('ai').description('ai commands');
 
@@ -48,11 +32,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("ai.analyzeLogs", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.analyzeLogs", method: "post" });
 		});
 
 	g_ai
@@ -68,11 +48,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["isEnabled"] != null) opts["isEnabled"] = opts["isEnabled"] === true || opts["isEnabled"] === "true";
 			const data = await apiPost("ai.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.create", method: "post" });
 		});
 
 	g_ai
@@ -84,11 +60,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("ai.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.delete", method: "post" });
 		});
 
 	g_ai
@@ -108,27 +80,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("ai.deploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
-		});
-
-	g_ai
-		.command('get')
-		.description('ai get')
-		.requiredOption('--aiId <value>', 'aiId')
-		.option('--json', 'Output raw JSON')
-		.action(async (opts: Record<string, any>) => {
-			const jsonOutput = opts.json; delete opts.json;
-
-			const data = await apiGet("ai.get", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.deploy", method: "post" });
 		});
 
 	g_ai
@@ -140,11 +92,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("ai.getAll", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.getAll", method: "get" });
 		});
 
 	g_ai
@@ -156,11 +104,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("ai.getCustomProviders", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.getCustomProviders", method: "get" });
 		});
 
 	g_ai
@@ -172,11 +116,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("ai.getEnabledProviders", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.getEnabledProviders", method: "get" });
 		});
 
 	g_ai
@@ -184,16 +124,13 @@ export function registerGeneratedCommands(program: Command) {
 		.description('ai getModels')
 		.requiredOption('--apiUrl <value>', 'apiUrl')
 		.requiredOption('--apiKey <value>', 'apiKey')
+		.option('--aiId <value>', 'aiId')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("ai.getModels", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.getModels", method: "get" });
 		});
 
 	g_ai
@@ -205,11 +142,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("ai.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.one", method: "get" });
 		});
 
 	g_ai
@@ -221,11 +154,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("ai.saveCustomProviders", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.saveCustomProviders", method: "post" });
 		});
 
 	g_ai
@@ -239,11 +168,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("ai.suggest", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.suggest", method: "post" });
 		});
 
 	g_ai
@@ -252,16 +177,13 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--apiUrl <value>', 'apiUrl')
 		.requiredOption('--apiKey <value>', 'apiKey')
 		.requiredOption('--model <value>', 'model')
+		.option('--aiId <value>', 'aiId')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("ai.testConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.testConnection", method: "post" });
 		});
 
 	g_ai
@@ -279,11 +201,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["isEnabled"] != null) opts["isEnabled"] = opts["isEnabled"] === true || opts["isEnabled"] === "true";
 			const data = await apiPost("ai.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "ai.update", method: "post" });
 		});
 	const g_application = program.command('application').description('application commands');
 
@@ -296,11 +214,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.cancelDeployment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.cancelDeployment", method: "post" });
 		});
 
 	g_application
@@ -312,11 +226,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.cleanQueues", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.cleanQueues", method: "post" });
 		});
 
 	g_application
@@ -328,11 +238,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.clearDeployments", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.clearDeployments", method: "post" });
 		});
 
 	g_application
@@ -349,11 +255,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.create", method: "post" });
 		});
 
 	g_application
@@ -365,11 +267,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.delete", method: "post" });
 		});
 
 	g_application
@@ -383,11 +281,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.deploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.deploy", method: "post" });
 		});
 
 	g_application
@@ -400,11 +294,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.deployNginxQuickstart", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.deployNginxQuickstart", method: "post" });
 		});
 
 	g_application
@@ -416,11 +306,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.disconnectGitProvider", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.disconnectGitProvider", method: "post" });
 		});
 
 	g_application
@@ -432,11 +318,32 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.dropDeployment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.dropDeployment", method: "post" });
+		});
+
+	g_application
+		.command('high-availability-replicas')
+		.description('application highAvailabilityReplicas')
+		.requiredOption('--applicationId <value>', 'applicationId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("application.highAvailabilityReplicas", opts);
+			render(data, { json: jsonOutput, endpoint: "application.highAvailabilityReplicas", method: "get" });
+		});
+
+	g_application
+		.command('high-availability-status')
+		.description('application highAvailabilityStatus')
+		.requiredOption('--applicationId <value>', 'applicationId')
+		.option('--workersOnly', 'workersOnly')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["workersOnly"] != null) opts["workersOnly"] = opts["workersOnly"] === true || opts["workersOnly"] === "true";
+			const data = await apiGet("application.highAvailabilityStatus", opts);
+			render(data, { json: jsonOutput, endpoint: "application.highAvailabilityStatus", method: "get" });
 		});
 
 	g_application
@@ -448,11 +355,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.killBuild", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.killBuild", method: "post" });
 		});
 
 	g_application
@@ -464,11 +367,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.markRunning", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.markRunning", method: "post" });
 		});
 
 	g_application
@@ -481,11 +380,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.move", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.move", method: "post" });
 		});
 
 	g_application
@@ -497,27 +392,20 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("application.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.one", method: "get" });
 		});
 
 	g_application
 		.command('read-app-monitoring')
 		.description('application readAppMonitoring')
 		.requiredOption('--appName <value>', 'appName')
+		.option('--serviceId <value>', 'serviceId')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("application.readAppMonitoring", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.readAppMonitoring", method: "get" });
 		});
 
 	g_application
@@ -532,11 +420,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["tail"] != null) opts["tail"] = Number(opts["tail"]);
 			const data = await apiGet("application.readLogs", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.readLogs", method: "get" });
 		});
 
 	g_application
@@ -548,11 +432,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("application.readTraefikConfig", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.readTraefikConfig", method: "get" });
+		});
+
+	g_application
+		.command('rebalance-high-availability')
+		.description('application rebalanceHighAvailability')
+		.requiredOption('--applicationId <value>', 'applicationId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("application.rebalanceHighAvailability", opts);
+			render(data, { json: jsonOutput, endpoint: "application.rebalanceHighAvailability", method: "post" });
 		});
 
 	g_application
@@ -566,11 +458,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.redeploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.redeploy", method: "post" });
 		});
 
 	g_application
@@ -582,11 +470,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.refreshToken", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.refreshToken", method: "post" });
 		});
 
 	g_application
@@ -599,11 +483,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.reload", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.reload", method: "post" });
 		});
 
 	g_application
@@ -623,11 +503,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enableSubmodules"] != null) opts["enableSubmodules"] = opts["enableSubmodules"] === true || opts["enableSubmodules"] === "true";
 			const data = await apiPost("application.saveBitbucketProvider", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.saveBitbucketProvider", method: "post" });
 		});
 
 	g_application
@@ -641,17 +517,13 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--herokuVersion <value>', 'herokuVersion')
 		.requiredOption('--railpackVersion <value>', 'railpackVersion')
 		.option('--publishDirectory <value>', 'publishDirectory')
-		.option('--isStaticSpa', 'isStaticSpa')
+		.option('--isStaticSpa <value>', 'isStaticSpa')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["isStaticSpa"] != null) opts["isStaticSpa"] = opts["isStaticSpa"] === true || opts["isStaticSpa"] === "true";
+
 			const data = await apiPost("application.saveBuildType", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.saveBuildType", method: "post" });
 		});
 
 	g_application
@@ -667,11 +539,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.saveDockerProvider", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.saveDockerProvider", method: "post" });
 		});
 
 	g_application
@@ -687,11 +555,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["createEnvFile"] != null) opts["createEnvFile"] = opts["createEnvFile"] === true || opts["createEnvFile"] === "true";
 			const data = await apiPost("application.saveEnvironment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.saveEnvironment", method: "post" });
 		});
 
 	g_application
@@ -710,11 +574,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enableSubmodules"] != null) opts["enableSubmodules"] = opts["enableSubmodules"] === true || opts["enableSubmodules"] === "true";
 			const data = await apiPost("application.saveGiteaProvider", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.saveGiteaProvider", method: "post" });
 		});
 
 	g_application
@@ -734,11 +594,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enableSubmodules"] != null) opts["enableSubmodules"] = opts["enableSubmodules"] === true || opts["enableSubmodules"] === "true";
 			const data = await apiPost("application.saveGithubProvider", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.saveGithubProvider", method: "post" });
 		});
 
 	g_application
@@ -757,14 +613,9 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["gitlabProjectId"] != null) opts["gitlabProjectId"] = Number(opts["gitlabProjectId"]);
 			if (opts["enableSubmodules"] != null) opts["enableSubmodules"] = opts["enableSubmodules"] === true || opts["enableSubmodules"] === "true";
 			const data = await apiPost("application.saveGitlabProvider", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.saveGitlabProvider", method: "post" });
 		});
 
 	g_application
@@ -782,11 +633,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enableSubmodules"] != null) opts["enableSubmodules"] = opts["enableSubmodules"] === true || opts["enableSubmodules"] === "true";
 			const data = await apiPost("application.saveGitProvider", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.saveGitProvider", method: "post" });
 		});
 
 	g_application
@@ -809,11 +656,22 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["limit"] != null) opts["limit"] = Number(opts["limit"]);
 			if (opts["offset"] != null) opts["offset"] = Number(opts["offset"]);
 			const data = await apiGet("application.search", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.search", method: "get" });
+		});
+
+	g_application
+		.command('set-high-availability')
+		.description('application setHighAvailability')
+		.requiredOption('--applicationId <value>', 'applicationId')
+		.requiredOption('--enabled', 'enabled')
+		.option('--workersOnly', 'workersOnly')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
+			if (opts["workersOnly"] != null) opts["workersOnly"] = opts["workersOnly"] === true || opts["workersOnly"] === "true";
+			const data = await apiPost("application.setHighAvailability", opts);
+			render(data, { json: jsonOutput, endpoint: "application.setHighAvailability", method: "post" });
 		});
 
 	g_application
@@ -825,11 +683,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.start", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.start", method: "post" });
 		});
 
 	g_application
@@ -841,11 +695,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.stop", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.stop", method: "post" });
 		});
 
 	g_application
@@ -868,30 +718,31 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--previewCertificateType <value>', 'previewCertificateType (letsencrypt, none, custom)')
 		.option('--previewCustomCertResolver <value>', 'previewCustomCertResolver')
 		.option('--previewLimit <value>', 'previewLimit')
-		.option('--isPreviewDeploymentsActive', 'isPreviewDeploymentsActive')
-		.option('--previewRequireCollaboratorPermissions', 'previewRequireCollaboratorPermissions')
-		.option('--rollbackActive', 'rollbackActive')
+		.option('--isPreviewDeploymentsActive <value>', 'isPreviewDeploymentsActive')
+		.option('--previewRequireCollaboratorPermissions <value>', 'previewRequireCollaboratorPermissions')
+		.option('--rollbackActive <value>', 'rollbackActive')
 		.option('--buildArgs <value>', 'buildArgs')
 		.option('--buildSecrets <value>', 'buildSecrets')
 		.option('--memoryReservation <value>', 'memoryReservation')
 		.option('--memoryLimit <value>', 'memoryLimit')
 		.option('--cpuReservation <value>', 'cpuReservation')
 		.option('--cpuLimit <value>', 'cpuLimit')
+		.option('--shmSize <value>', 'shmSize')
 		.option('--title <value>', 'title')
-		.option('--enabled', 'enabled')
+		.option('--enabled <value>', 'enabled')
 		.option('--subtitle <value>', 'subtitle')
 		.option('--command <value>', 'command')
 		.option('--args <value>', 'args')
 		.option('--icon <value>', 'icon')
 		.option('--refreshToken <value>', 'refreshToken')
 		.option('--sourceType <value>', 'sourceType (github, docker, git, gitlab, bitbucket, gitea, drop)')
-		.option('--cleanCache', 'cleanCache')
+		.option('--cleanCache <value>', 'cleanCache')
 		.option('--repository <value>', 'repository')
 		.option('--owner <value>', 'owner')
 		.option('--branch <value>', 'branch')
 		.option('--buildPath <value>', 'buildPath')
 		.option('--triggerType <value>', 'triggerType (push, tag)')
-		.option('--autoDeploy', 'autoDeploy')
+		.option('--autoDeploy <value>', 'autoDeploy')
 		.option('--gitlabProjectId <value>', 'gitlabProjectId')
 		.option('--gitlabRepository <value>', 'gitlabRepository')
 		.option('--gitlabOwner <value>', 'gitlabOwner')
@@ -930,6 +781,7 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--networkSwarm <value>', 'networkSwarm')
 		.option('--stopGracePeriodSwarm <value>', 'stopGracePeriodSwarm')
 		.option('--endpointSpecSwarm <value>', 'endpointSpecSwarm')
+		.option('--logDriverSwarm <value>', 'logDriverSwarm')
 		.option('--ulimitsSwarm <value>', 'ulimitsSwarm')
 		.option('--replicas <value>', 'replicas')
 		.option('--applicationStatus <value>', 'applicationStatus (idle, running, done, error)')
@@ -937,12 +789,11 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--railpackVersion <value>', 'railpackVersion')
 		.option('--herokuVersion <value>', 'herokuVersion')
 		.option('--publishDirectory <value>', 'publishDirectory')
-		.option('--isStaticSpa', 'isStaticSpa')
+		.option('--isStaticSpa <value>', 'isStaticSpa')
 		.option('--createEnvFile', 'createEnvFile')
 		.option('--createdAt <value>', 'createdAt')
 		.option('--registryId <value>', 'registryId')
 		.option('--rollbackRegistryId <value>', 'rollbackRegistryId')
-		.option('--environmentId <value>', 'environmentId')
 		.option('--githubId <value>', 'githubId')
 		.option('--gitlabId <value>', 'gitlabId')
 		.option('--giteaId <value>', 'giteaId')
@@ -954,27 +805,13 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["previewPort"] != null) opts["previewPort"] = Number(opts["previewPort"]);
 			if (opts["previewHttps"] != null) opts["previewHttps"] = opts["previewHttps"] === true || opts["previewHttps"] === "true";
-			if (opts["previewLimit"] != null) opts["previewLimit"] = Number(opts["previewLimit"]);
-			if (opts["isPreviewDeploymentsActive"] != null) opts["isPreviewDeploymentsActive"] = opts["isPreviewDeploymentsActive"] === true || opts["isPreviewDeploymentsActive"] === "true";
-			if (opts["previewRequireCollaboratorPermissions"] != null) opts["previewRequireCollaboratorPermissions"] = opts["previewRequireCollaboratorPermissions"] === true || opts["previewRequireCollaboratorPermissions"] === "true";
-			if (opts["rollbackActive"] != null) opts["rollbackActive"] = opts["rollbackActive"] === true || opts["rollbackActive"] === "true";
-			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
-			if (opts["cleanCache"] != null) opts["cleanCache"] = opts["cleanCache"] === true || opts["cleanCache"] === "true";
-			if (opts["autoDeploy"] != null) opts["autoDeploy"] = opts["autoDeploy"] === true || opts["autoDeploy"] === "true";
-			if (opts["gitlabProjectId"] != null) opts["gitlabProjectId"] = Number(opts["gitlabProjectId"]);
 			if (opts["enableSubmodules"] != null) opts["enableSubmodules"] = opts["enableSubmodules"] === true || opts["enableSubmodules"] === "true";
 			if (opts["replicas"] != null) opts["replicas"] = Number(opts["replicas"]);
-			if (opts["isStaticSpa"] != null) opts["isStaticSpa"] = opts["isStaticSpa"] === true || opts["isStaticSpa"] === "true";
 			if (opts["createEnvFile"] != null) opts["createEnvFile"] = opts["createEnvFile"] === true || opts["createEnvFile"] === "true";
 			if (opts["detachDokployNetwork"] != null) opts["detachDokployNetwork"] = opts["detachDokployNetwork"] === true || opts["detachDokployNetwork"] === "true";
 			const data = await apiPost("application.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.update", method: "post" });
 		});
 
 	g_application
@@ -987,11 +824,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("application.updateTraefikConfig", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "application.updateTraefikConfig", method: "post" });
 		});
 	const g_auditLog = program.command('audit-log').description('audit-log commands');
 
@@ -1001,7 +834,7 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--userId <value>', 'userId')
 		.option('--userEmail <value>', 'userEmail')
 		.option('--resourceName <value>', 'resourceName')
-		.option('--action <value>', 'action (create, update, delete, deploy, cancel, redeploy, login, logout)')
+		.option('--action <value>', 'action (create, update, delete, deploy, cancel, redeploy, login, logout, download)')
 		.option('--resourceType <value>', 'resourceType (project, service, environment, deployment, user, customRole, domain, certificate, registry, server, sshKey, gitProvider, notification, settings, session)')
 		.option('--from <value>', 'from')
 		.option('--to <value>', 'to')
@@ -1013,11 +846,25 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["limit"] != null) opts["limit"] = Number(opts["limit"]);
 			if (opts["offset"] != null) opts["offset"] = Number(opts["offset"]);
 			const data = await apiGet("auditLog.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "auditLog.all", method: "get" });
+		});
+
+	g_auditLog
+		.command('export')
+		.description('auditLog export')
+		.option('--userId <value>', 'userId')
+		.option('--userEmail <value>', 'userEmail')
+		.option('--resourceName <value>', 'resourceName')
+		.option('--action <value>', 'action (create, update, delete, deploy, cancel, redeploy, login, logout, download)')
+		.option('--resourceType <value>', 'resourceType (project, service, environment, deployment, user, customRole, domain, certificate, registry, server, sshKey, gitProvider, notification, settings, session)')
+		.option('--from <value>', 'from')
+		.option('--to <value>', 'to')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("auditLog.export", opts);
+			render(data, { json: jsonOutput, endpoint: "auditLog.export", method: "get" });
 		});
 	const g_backup = program.command('backup').description('backup commands');
 
@@ -1025,8 +872,9 @@ export function registerGeneratedCommands(program: Command) {
 		.command('create')
 		.description('backup create')
 		.requiredOption('--schedule <value>', 'schedule')
-		.option('--enabled', 'enabled')
+		.option('--enabled <value>', 'enabled')
 		.requiredOption('--prefix <value>', 'prefix')
+		.option('--customName <value>', 'customName')
 		.requiredOption('--destinationId <value>', 'destinationId')
 		.option('--keepLatestCount <value>', 'keepLatestCount')
 		.requiredOption('--database <value>', 'database')
@@ -1045,15 +893,22 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
-			if (opts["keepLatestCount"] != null) opts["keepLatestCount"] = Number(opts["keepLatestCount"]);
 			if (opts["includeEncryptionKey"] != null) opts["includeEncryptionKey"] = opts["includeEncryptionKey"] === true || opts["includeEncryptionKey"] === "true";
 			const data = await apiPost("backup.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.create", method: "post" });
+		});
+
+	g_backup
+		.command('get-download-url')
+		.description('backup getDownloadUrl')
+		.requiredOption('--backupId <value>', 'backupId')
+		.requiredOption('--fileName <value>', 'fileName')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("backup.getDownloadUrl", opts);
+			render(data, { json: jsonOutput, endpoint: "backup.getDownloadUrl", method: "post" });
 		});
 
 	g_backup
@@ -1067,11 +922,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("backup.listBackupFiles", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.listBackupFiles", method: "get" });
+		});
+
+	g_backup
+		.command('list-backup-files-by-backup-id')
+		.description('backup listBackupFilesByBackupId')
+		.requiredOption('--backupId <value>', 'backupId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("backup.listBackupFilesByBackupId", opts);
+			render(data, { json: jsonOutput, endpoint: "backup.listBackupFilesByBackupId", method: "get" });
 		});
 
 	g_backup
@@ -1083,11 +946,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("backup.manualBackupCompose", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.manualBackupCompose", method: "post" });
 		});
 
 	g_backup
@@ -1099,11 +958,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("backup.manualBackupLibsql", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.manualBackupLibsql", method: "post" });
 		});
 
 	g_backup
@@ -1115,11 +970,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("backup.manualBackupMariadb", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.manualBackupMariadb", method: "post" });
 		});
 
 	g_backup
@@ -1131,11 +982,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("backup.manualBackupMongo", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.manualBackupMongo", method: "post" });
 		});
 
 	g_backup
@@ -1147,11 +994,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("backup.manualBackupMySql", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.manualBackupMySql", method: "post" });
 		});
 
 	g_backup
@@ -1163,11 +1006,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("backup.manualBackupPostgres", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.manualBackupPostgres", method: "post" });
 		});
 
 	g_backup
@@ -1179,11 +1018,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("backup.manualBackupWebServer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.manualBackupWebServer", method: "post" });
 		});
 
 	g_backup
@@ -1195,11 +1030,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("backup.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.one", method: "get" });
 		});
 
 	g_backup
@@ -1211,18 +1042,14 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("backup.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.remove", method: "post" });
 		});
 
 	g_backup
 		.command('update')
 		.description('backup update')
 		.requiredOption('--schedule <value>', 'schedule')
-		.requiredOption('--enabled', 'enabled')
+		.requiredOption('--enabled <value>', 'enabled')
 		.requiredOption('--prefix <value>', 'prefix')
 		.requiredOption('--backupId <value>', 'backupId')
 		.requiredOption('--destinationId <value>', 'destinationId')
@@ -1232,18 +1059,13 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--metadata <value>', 'metadata')
 		.requiredOption('--databaseType <value>', 'databaseType (postgres, mariadb, mysql, mongo, web-server, libsql)')
 		.option('--includeEncryptionKey', 'includeEncryptionKey')
+		.option('--customName <value>', 'customName')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
-			if (opts["keepLatestCount"] != null) opts["keepLatestCount"] = Number(opts["keepLatestCount"]);
 			if (opts["includeEncryptionKey"] != null) opts["includeEncryptionKey"] = opts["includeEncryptionKey"] === true || opts["includeEncryptionKey"] === "true";
 			const data = await apiPost("backup.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "backup.update", method: "post" });
 		});
 	const g_bitbucket = program.command('bitbucket').description('bitbucket commands');
 
@@ -1256,11 +1078,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("bitbucket.bitbucketProviders", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "bitbucket.bitbucketProviders", method: "get" });
 		});
 
 	g_bitbucket
@@ -1280,11 +1098,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("bitbucket.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "bitbucket.create", method: "post" });
 		});
 
 	g_bitbucket
@@ -1298,11 +1112,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("bitbucket.getBitbucketBranches", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "bitbucket.getBitbucketBranches", method: "get" });
 		});
 
 	g_bitbucket
@@ -1314,11 +1124,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("bitbucket.getBitbucketRepositories", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "bitbucket.getBitbucketRepositories", method: "get" });
 		});
 
 	g_bitbucket
@@ -1330,11 +1136,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("bitbucket.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "bitbucket.one", method: "get" });
 		});
 
 	g_bitbucket
@@ -1351,11 +1153,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("bitbucket.testConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "bitbucket.testConnection", method: "post" });
 		});
 
 	g_bitbucket
@@ -1375,11 +1173,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("bitbucket.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "bitbucket.update", method: "post" });
 		});
 	const g_certificates = program.command('certificates').description('certificates commands');
 
@@ -1392,11 +1186,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("certificates.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "certificates.all", method: "get" });
 		});
 
 	g_certificates
@@ -1406,20 +1196,15 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--name <value>', 'name')
 		.requiredOption('--certificateData <value>', 'certificateData')
 		.requiredOption('--privateKey <value>', 'privateKey')
-		.option('--certificatePath <value>', 'certificatePath')
-		.option('--autoRenew', 'autoRenew')
+		.option('--autoRenew <value>', 'autoRenew')
 		.requiredOption('--organizationId <value>', 'organizationId')
 		.option('--serverId <value>', 'serverId')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["autoRenew"] != null) opts["autoRenew"] = opts["autoRenew"] === true || opts["autoRenew"] === "true";
+
 			const data = await apiPost("certificates.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "certificates.create", method: "post" });
 		});
 
 	g_certificates
@@ -1431,11 +1216,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("certificates.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "certificates.one", method: "get" });
 		});
 
 	g_certificates
@@ -1447,11 +1228,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("certificates.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "certificates.remove", method: "post" });
 		});
 
 	g_certificates
@@ -1466,11 +1243,220 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("certificates.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "certificates.update", method: "post" });
+		});
+	const g_cloudServer = program.command('cloud-server').description('cloud-server commands');
+
+	g_cloudServer
+		.command('credit-balance')
+		.description('cloudServer creditBalance')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("cloudServer.creditBalance", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.creditBalance", method: "get" });
+		});
+
+	g_cloudServer
+		.command('delete')
+		.description('cloudServer delete')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("cloudServer.delete", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.delete", method: "post" });
+		});
+
+	g_cloudServer
+		.command('disable-firewall')
+		.description('cloudServer disableFirewall')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("cloudServer.disableFirewall", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.disableFirewall", method: "post" });
+		});
+
+	g_cloudServer
+		.command('firewall')
+		.description('cloudServer firewall')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("cloudServer.firewall", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.firewall", method: "get" });
+		});
+
+	g_cloudServer
+		.command('get-data-centers')
+		.description('cloudServer getDataCenters')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("cloudServer.getDataCenters", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.getDataCenters", method: "get" });
+		});
+
+	g_cloudServer
+		.command('get-plans')
+		.description('cloudServer getPlans')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("cloudServer.getPlans", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.getPlans", method: "get" });
+		});
+
+	g_cloudServer
+		.command('list')
+		.description('cloudServer list')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("cloudServer.list", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.list", method: "get" });
+		});
+
+	g_cloudServer
+		.command('one')
+		.description('cloudServer one')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("cloudServer.one", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.one", method: "get" });
+		});
+
+	g_cloudServer
+		.command('power-action')
+		.description('cloudServer powerAction')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.requiredOption('--action <value>', 'action (reboot, shutdown, power_on)')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("cloudServer.powerAction", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.powerAction", method: "post" });
+		});
+
+	g_cloudServer
+		.command('power-action-status')
+		.description('cloudServer powerActionStatus')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.requiredOption('--actionId <value>', 'actionId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["actionId"] != null) opts["actionId"] = Number(opts["actionId"]);
+			const data = await apiGet("cloudServer.powerActionStatus", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.powerActionStatus", method: "get" });
+		});
+
+	g_cloudServer
+		.command('purchase')
+		.description('cloudServer purchase')
+		.requiredOption('--plan <value>', 'plan')
+		.requiredOption('--zone <value>', 'zone')
+		.option('--fromOnboarding', 'fromOnboarding')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["fromOnboarding"] != null) opts["fromOnboarding"] = opts["fromOnboarding"] === true || opts["fromOnboarding"] === "true";
+			const data = await apiPost("cloudServer.purchase", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.purchase", method: "post" });
+		});
+
+	g_cloudServer
+		.command('reconnect')
+		.description('cloudServer reconnect')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("cloudServer.reconnect", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.reconnect", method: "post" });
+		});
+
+	g_cloudServer
+		.command('update-firewall')
+		.description('cloudServer updateFirewall')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.requiredOption('--rules <value>', 'rules')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("cloudServer.updateFirewall", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.updateFirewall", method: "post" });
+		});
+
+	g_cloudServer
+		.command('upgrade')
+		.description('cloudServer upgrade')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.requiredOption('--plan <value>', 'plan')
+		.requiredOption('--prorationDate <value>', 'prorationDate')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["prorationDate"] != null) opts["prorationDate"] = Number(opts["prorationDate"]);
+			const data = await apiPost("cloudServer.upgrade", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.upgrade", method: "post" });
+		});
+
+	g_cloudServer
+		.command('upgrade-options')
+		.description('cloudServer upgradeOptions')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("cloudServer.upgradeOptions", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.upgradeOptions", method: "get" });
+		});
+
+	g_cloudServer
+		.command('upgrade-preview')
+		.description('cloudServer upgradePreview')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.requiredOption('--plan <value>', 'plan')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("cloudServer.upgradePreview", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.upgradePreview", method: "get" });
+		});
+
+	g_cloudServer
+		.command('vm-info')
+		.description('cloudServer vmInfo')
+		.requiredOption('--cloudServerId <value>', 'cloudServerId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("cloudServer.vmInfo", opts);
+			render(data, { json: jsonOutput, endpoint: "cloudServer.vmInfo", method: "get" });
 		});
 	const g_cluster = program.command('cluster').description('cluster commands');
 
@@ -1483,11 +1469,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("cluster.addManager", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "cluster.addManager", method: "get" });
 		});
 
 	g_cluster
@@ -1499,11 +1481,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("cluster.addWorker", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "cluster.addWorker", method: "get" });
 		});
 
 	g_cluster
@@ -1515,11 +1493,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("cluster.getNodes", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "cluster.getNodes", method: "get" });
 		});
 
 	g_cluster
@@ -1532,11 +1506,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("cluster.removeWorker", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "cluster.removeWorker", method: "post" });
 		});
 	const g_compose = program.command('compose').description('compose commands');
 
@@ -1549,11 +1519,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.cancelDeployment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.cancelDeployment", method: "post" });
 		});
 
 	g_compose
@@ -1565,11 +1531,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.cleanQueues", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.cleanQueues", method: "post" });
 		});
 
 	g_compose
@@ -1581,11 +1543,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.clearDeployments", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.clearDeployments", method: "post" });
 		});
 
 	g_compose
@@ -1604,28 +1562,20 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.create", method: "post" });
 		});
 
 	g_compose
 		.command('delete')
 		.description('compose delete')
 		.requiredOption('--composeId <value>', 'composeId')
-		.requiredOption('--deleteVolumes', 'deleteVolumes')
+		.option('--deleteVolumes', 'deleteVolumes')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["deleteVolumes"] != null) opts["deleteVolumes"] = opts["deleteVolumes"] === true || opts["deleteVolumes"] === "true";
 			const data = await apiPost("compose.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.delete", method: "post" });
 		});
 
 	g_compose
@@ -1640,11 +1590,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["freshVolumes"] != null) opts["freshVolumes"] = opts["freshVolumes"] === true || opts["freshVolumes"] === "true";
 			const data = await apiPost("compose.deploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.deploy", method: "post" });
 		});
 
 	g_compose
@@ -1659,11 +1605,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.deployTemplate", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.deployTemplate", method: "post" });
 		});
 
 	g_compose
@@ -1675,11 +1617,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.disconnectGitProvider", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.disconnectGitProvider", method: "post" });
 		});
 
 	g_compose
@@ -1691,11 +1629,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.fetchSourceType", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.fetchSourceType", method: "post" });
 		});
 
 	g_compose
@@ -1707,11 +1641,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("compose.getConvertedCompose", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.getConvertedCompose", method: "get" });
 		});
 
 	g_compose
@@ -1723,11 +1653,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("compose.getDefaultCommand", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.getDefaultCommand", method: "get" });
 		});
 
 	g_compose
@@ -1739,11 +1665,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("compose.getTags", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.getTags", method: "get" });
 		});
 
 	g_compose
@@ -1756,11 +1678,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.import", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.import", method: "post" });
 		});
 
 	g_compose
@@ -1773,11 +1691,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.isolatedDeployment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.isolatedDeployment", method: "post" });
 		});
 
 	g_compose
@@ -1789,11 +1703,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.killBuild", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.killBuild", method: "post" });
 		});
 
 	g_compose
@@ -1806,11 +1716,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("compose.loadMountsByService", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.loadMountsByService", method: "get" });
 		});
 
 	g_compose
@@ -1823,11 +1729,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("compose.loadServices", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.loadServices", method: "get" });
 		});
 
 	g_compose
@@ -1840,11 +1742,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.move", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.move", method: "post" });
 		});
 
 	g_compose
@@ -1856,11 +1754,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("compose.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.one", method: "get" });
 		});
 
 	g_compose
@@ -1874,11 +1768,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.previewTemplate", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.previewTemplate", method: "post" });
 		});
 
 	g_compose
@@ -1891,11 +1781,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.processTemplate", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.processTemplate", method: "post" });
 		});
 
 	g_compose
@@ -1908,11 +1794,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.randomizeCompose", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.randomizeCompose", method: "post" });
 		});
 
 	g_compose
@@ -1928,11 +1810,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["tail"] != null) opts["tail"] = Number(opts["tail"]);
 			const data = await apiGet("compose.readLogs", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.readLogs", method: "get" });
 		});
 
 	g_compose
@@ -1947,11 +1825,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["freshVolumes"] != null) opts["freshVolumes"] = opts["freshVolumes"] === true || opts["freshVolumes"] === "true";
 			const data = await apiPost("compose.redeploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.redeploy", method: "post" });
 		});
 
 	g_compose
@@ -1963,11 +1837,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.refreshToken", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.refreshToken", method: "post" });
 		});
 
 	g_compose
@@ -1981,11 +1851,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["createEnvFile"] != null) opts["createEnvFile"] = opts["createEnvFile"] === true || opts["createEnvFile"] === "true";
 			const data = await apiPost("compose.saveEnvironment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.saveEnvironment", method: "post" });
 		});
 
 	g_compose
@@ -2005,11 +1871,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["limit"] != null) opts["limit"] = Number(opts["limit"]);
 			if (opts["offset"] != null) opts["offset"] = Number(opts["offset"]);
 			const data = await apiGet("compose.search", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.search", method: "get" });
 		});
 
 	g_compose
@@ -2021,11 +1883,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.start", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.start", method: "post" });
 		});
 
 	g_compose
@@ -2037,11 +1895,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("compose.stop", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.stop", method: "post" });
 		});
 
 	g_compose
@@ -2053,11 +1907,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("compose.templates", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.templates", method: "get" });
 		});
 
 	g_compose
@@ -2075,7 +1925,7 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--repository <value>', 'repository')
 		.option('--owner <value>', 'owner')
 		.option('--branch <value>', 'branch')
-		.option('--autoDeploy', 'autoDeploy')
+		.option('--autoDeploy <value>', 'autoDeploy')
 		.option('--gitlabProjectId <value>', 'gitlabProjectId')
 		.option('--gitlabRepository <value>', 'gitlabRepository')
 		.option('--gitlabOwner <value>', 'gitlabOwner')
@@ -2103,7 +1953,6 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--triggerType <value>', 'triggerType (push, tag)')
 		.option('--composeStatus <value>', 'composeStatus (idle, running, done, error)')
 		.option('--icon <value>', 'icon')
-		.option('--environmentId <value>', 'environmentId')
 		.option('--createdAt <value>', 'createdAt')
 		.option('--watchPaths <value>', 'watchPaths')
 		.option('--githubId <value>', 'githubId')
@@ -2114,8 +1963,6 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["autoDeploy"] != null) opts["autoDeploy"] = opts["autoDeploy"] === true || opts["autoDeploy"] === "true";
-			if (opts["gitlabProjectId"] != null) opts["gitlabProjectId"] = Number(opts["gitlabProjectId"]);
 			if (opts["createEnvFile"] != null) opts["createEnvFile"] = opts["createEnvFile"] === true || opts["createEnvFile"] === "true";
 			if (opts["enableSubmodules"] != null) opts["enableSubmodules"] = opts["enableSubmodules"] === true || opts["enableSubmodules"] === "true";
 			if (opts["randomize"] != null) opts["randomize"] = opts["randomize"] === true || opts["randomize"] === "true";
@@ -2123,11 +1970,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["isolatedDeploymentsVolume"] != null) opts["isolatedDeploymentsVolume"] = opts["isolatedDeploymentsVolume"] === true || opts["isolatedDeploymentsVolume"] === "true";
 			if (opts["pullImages"] != null) opts["pullImages"] = opts["pullImages"] === true || opts["pullImages"] === "true";
 			const data = await apiPost("compose.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "compose.update", method: "post" });
 		});
 	const g_customRole = program.command('custom-role').description('custom-role commands');
 
@@ -2140,11 +1983,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("customRole.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "customRole.all", method: "get" });
 		});
 
 	g_customRole
@@ -2152,16 +1991,14 @@ export function registerGeneratedCommands(program: Command) {
 		.description('customRole create')
 		.requiredOption('--roleName <value>', 'roleName')
 		.requiredOption('--permissions <value>', 'permissions')
+		.option('--allowedDomains <value>', 'allowedDomains')
+		.option('--requireHttps', 'requireHttps')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-
+			if (opts["requireHttps"] != null) opts["requireHttps"] = opts["requireHttps"] === true || opts["requireHttps"] === "true";
 			const data = await apiPost("customRole.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "customRole.create", method: "post" });
 		});
 
 	g_customRole
@@ -2173,11 +2010,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("customRole.getStatements", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "customRole.getStatements", method: "get" });
 		});
 
 	g_customRole
@@ -2189,11 +2022,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("customRole.membersByRole", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "customRole.membersByRole", method: "get" });
 		});
 
 	g_customRole
@@ -2205,11 +2034,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("customRole.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "customRole.remove", method: "post" });
 		});
 
 	g_customRole
@@ -2218,16 +2043,14 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--roleName <value>', 'roleName')
 		.option('--newRoleName <value>', 'newRoleName')
 		.requiredOption('--permissions <value>', 'permissions')
+		.option('--allowedDomains <value>', 'allowedDomains')
+		.option('--requireHttps', 'requireHttps')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-
+			if (opts["requireHttps"] != null) opts["requireHttps"] = opts["requireHttps"] === true || opts["requireHttps"] === "true";
 			const data = await apiPost("customRole.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "customRole.update", method: "post" });
 		});
 	const g_deployment = program.command('deployment').description('deployment commands');
 
@@ -2240,11 +2063,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("deployment.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "deployment.all", method: "get" });
 		});
 
 	g_deployment
@@ -2256,11 +2075,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("deployment.allByCompose", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "deployment.allByCompose", method: "get" });
 		});
 
 	g_deployment
@@ -2272,11 +2087,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("deployment.allByServer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "deployment.allByServer", method: "get" });
 		});
 
 	g_deployment
@@ -2289,11 +2100,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("deployment.allByType", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "deployment.allByType", method: "get" });
 		});
 
 	g_deployment
@@ -2305,11 +2112,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("deployment.allCentralized", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "deployment.allCentralized", method: "get" });
 		});
 
 	g_deployment
@@ -2321,11 +2124,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("deployment.killProcess", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "deployment.killProcess", method: "post" });
 		});
 
 	g_deployment
@@ -2337,11 +2136,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("deployment.queueList", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "deployment.queueList", method: "get" });
 		});
 
 	g_deployment
@@ -2354,11 +2149,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["tail"] != null) opts["tail"] = Number(opts["tail"]);
 			const data = await apiGet("deployment.readLogs", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "deployment.readLogs", method: "get" });
 		});
 
 	g_deployment
@@ -2370,11 +2161,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("deployment.removeDeployment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "deployment.removeDeployment", method: "post" });
 		});
 	const g_destination = program.command('destination').description('destination commands');
 
@@ -2387,11 +2174,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("destination.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "destination.all", method: "get" });
 		});
 
 	g_destination
@@ -2406,16 +2189,14 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--secretAccessKey <value>', 'secretAccessKey')
 		.requiredOption('--additionalFlags <value>', 'additionalFlags')
 		.option('--serverId <value>', 'serverId')
+		.option('--encryptionEnabled', 'encryptionEnabled')
+		.option('--encryptionKey <value>', 'encryptionKey')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-
+			if (opts["encryptionEnabled"] != null) opts["encryptionEnabled"] = opts["encryptionEnabled"] === true || opts["encryptionEnabled"] === "true";
 			const data = await apiPost("destination.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "destination.create", method: "post" });
 		});
 
 	g_destination
@@ -2427,11 +2208,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("destination.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "destination.one", method: "get" });
 		});
 
 	g_destination
@@ -2443,11 +2220,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("destination.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "destination.remove", method: "post" });
 		});
 
 	g_destination
@@ -2462,16 +2235,14 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--secretAccessKey <value>', 'secretAccessKey')
 		.requiredOption('--additionalFlags <value>', 'additionalFlags')
 		.option('--serverId <value>', 'serverId')
+		.option('--encryptionEnabled', 'encryptionEnabled')
+		.option('--encryptionKey <value>', 'encryptionKey')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-
+			if (opts["encryptionEnabled"] != null) opts["encryptionEnabled"] = opts["encryptionEnabled"] === true || opts["encryptionEnabled"] === "true";
 			const data = await apiPost("destination.testConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "destination.testConnection", method: "post" });
 		});
 
 	g_destination
@@ -2487,16 +2258,14 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--provider <value>', 'provider')
 		.requiredOption('--additionalFlags <value>', 'additionalFlags')
 		.option('--serverId <value>', 'serverId')
+		.option('--encryptionEnabled', 'encryptionEnabled')
+		.option('--encryptionKey <value>', 'encryptionKey')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-
+			if (opts["encryptionEnabled"] != null) opts["encryptionEnabled"] = opts["encryptionEnabled"] === true || opts["encryptionEnabled"] === "true";
 			const data = await apiPost("destination.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "destination.update", method: "post" });
 		});
 	const g_dnsProvider = program.command('dns-provider').description('dns-provider commands');
 
@@ -2509,11 +2278,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dnsProvider.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dnsProvider.all", method: "get" });
 		});
 
 	g_dnsProvider
@@ -2526,11 +2291,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("dnsProvider.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dnsProvider.create", method: "post" });
 		});
 
 	g_dnsProvider
@@ -2549,11 +2310,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["ttl"] != null) opts["ttl"] = Number(opts["ttl"]);
 			if (opts["proxied"] != null) opts["proxied"] = opts["proxied"] === true || opts["proxied"] === "true";
 			const data = await apiPost("dnsProvider.createRecord", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dnsProvider.createRecord", method: "post" });
 		});
 
 	g_dnsProvider
@@ -2567,11 +2324,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("dnsProvider.deleteRecord", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dnsProvider.deleteRecord", method: "post" });
 		});
 
 	g_dnsProvider
@@ -2584,11 +2337,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dnsProvider.listRecords", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dnsProvider.listRecords", method: "get" });
 		});
 
 	g_dnsProvider
@@ -2600,11 +2349,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dnsProvider.listZones", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dnsProvider.listZones", method: "get" });
 		});
 
 	g_dnsProvider
@@ -2616,11 +2361,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dnsProvider.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dnsProvider.one", method: "get" });
 		});
 
 	g_dnsProvider
@@ -2632,11 +2373,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("dnsProvider.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dnsProvider.remove", method: "post" });
 		});
 
 	g_dnsProvider
@@ -2649,11 +2386,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("dnsProvider.testConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dnsProvider.testConnection", method: "post" });
 		});
 
 	g_dnsProvider
@@ -2667,11 +2400,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("dnsProvider.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dnsProvider.update", method: "post" });
 		});
 
 	g_dnsProvider
@@ -2691,11 +2420,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["ttl"] != null) opts["ttl"] = Number(opts["ttl"]);
 			if (opts["proxied"] != null) opts["proxied"] = opts["proxied"] === true || opts["proxied"] === "true";
 			const data = await apiPost("dnsProvider.updateRecord", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dnsProvider.updateRecord", method: "post" });
 		});
 	const g_docker = program.command('docker').description('docker commands');
 
@@ -2710,11 +2435,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("docker.deleteContainerFile", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.deleteContainerFile", method: "post" });
 		});
 
 	g_docker
@@ -2727,11 +2448,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("docker.getConfig", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.getConfig", method: "get" });
 		});
 
 	g_docker
@@ -2743,11 +2460,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("docker.getContainers", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.getContainers", method: "get" });
 		});
 
 	g_docker
@@ -2761,11 +2474,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("docker.getContainersByAppLabel", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.getContainersByAppLabel", method: "get" });
 		});
 
 	g_docker
@@ -2779,11 +2488,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("docker.getContainersByAppNameMatch", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.getContainersByAppNameMatch", method: "get" });
 		});
 
 	g_docker
@@ -2796,11 +2501,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["minutes"] != null) opts["minutes"] = Number(opts["minutes"]);
 			const data = await apiGet("docker.getEvents", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.getEvents", method: "get" });
 		});
 
 	g_docker
@@ -2813,11 +2514,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["sinceHours"] != null) opts["sinceHours"] = Number(opts["sinceHours"]);
 			const data = await apiGet("docker.getServerHealth", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.getServerHealth", method: "get" });
 		});
 
 	g_docker
@@ -2830,11 +2527,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("docker.getServiceContainersByAppName", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.getServiceContainersByAppName", method: "get" });
 		});
 
 	g_docker
@@ -2847,11 +2540,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("docker.getStackContainersByAppName", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.getStackContainersByAppName", method: "get" });
 		});
 
 	g_docker
@@ -2864,11 +2553,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("docker.killContainer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.killContainer", method: "post" });
 		});
 
 	g_docker
@@ -2882,11 +2567,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("docker.listContainerFiles", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.listContainerFiles", method: "get" });
 		});
 
 	g_docker
@@ -2900,11 +2581,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("docker.readContainerFile", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.readContainerFile", method: "get" });
 		});
 
 	g_docker
@@ -2917,11 +2594,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("docker.removeContainer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.removeContainer", method: "post" });
 		});
 
 	g_docker
@@ -2934,11 +2607,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("docker.restartContainer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.restartContainer", method: "post" });
 		});
 
 	g_docker
@@ -2951,11 +2620,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("docker.startContainer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.startContainer", method: "post" });
 		});
 
 	g_docker
@@ -2968,11 +2633,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("docker.stopContainer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.stopContainer", method: "post" });
 		});
 
 	g_docker
@@ -2984,11 +2645,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("docker.uploadFileToContainer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.uploadFileToContainer", method: "post" });
 		});
 
 	g_docker
@@ -3003,11 +2660,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("docker.writeContainerFile", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "docker.writeContainerFile", method: "post" });
 		});
 	const g_dockerDiskUsage = program.command('docker-disk-usage').description('docker-disk-usage commands');
 
@@ -3020,11 +2673,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dockerDiskUsage.getBuildCache", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerDiskUsage.getBuildCache", method: "get" });
 		});
 
 	g_dockerDiskUsage
@@ -3036,11 +2685,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dockerDiskUsage.getDiskUsage", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerDiskUsage.getDiskUsage", method: "get" });
 		});
 
 	g_dockerDiskUsage
@@ -3052,11 +2697,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("dockerDiskUsage.pruneBuildCache", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerDiskUsage.pruneBuildCache", method: "post" });
 		});
 	const g_dockerImage = program.command('docker-image').description('docker-image commands');
 
@@ -3070,11 +2711,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dockerImage.getImageConfig", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerImage.getImageConfig", method: "get" });
 		});
 
 	g_dockerImage
@@ -3086,11 +2723,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dockerImage.getImages", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerImage.getImages", method: "get" });
 		});
 
 	g_dockerImage
@@ -3106,11 +2739,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["force"] != null) opts["force"] = opts["force"] === true || opts["force"] === "true";
 			const data = await apiPost("dockerImage.removeImage", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerImage.removeImage", method: "post" });
 		});
 	const g_dockerVolume = program.command('docker-volume').description('docker-volume commands');
 
@@ -3125,11 +2754,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("dockerVolume.deleteVolumeFile", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerVolume.deleteVolumeFile", method: "post" });
 		});
 
 	g_dockerVolume
@@ -3142,11 +2767,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dockerVolume.getVolumeConfig", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerVolume.getVolumeConfig", method: "get" });
 		});
 
 	g_dockerVolume
@@ -3158,11 +2779,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dockerVolume.getVolumes", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerVolume.getVolumes", method: "get" });
 		});
 
 	g_dockerVolume
@@ -3174,11 +2791,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dockerVolume.getVolumesSize", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerVolume.getVolumesSize", method: "get" });
 		});
 
 	g_dockerVolume
@@ -3192,11 +2805,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dockerVolume.listVolumeFiles", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerVolume.listVolumeFiles", method: "get" });
 		});
 
 	g_dockerVolume
@@ -3210,11 +2819,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("dockerVolume.readVolumeFile", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerVolume.readVolumeFile", method: "get" });
 		});
 
 	g_dockerVolume
@@ -3227,11 +2832,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("dockerVolume.removeVolume", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerVolume.removeVolume", method: "post" });
 		});
 
 	g_dockerVolume
@@ -3246,11 +2847,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("dockerVolume.writeVolumeFile", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "dockerVolume.writeVolumeFile", method: "post" });
 		});
 	const g_domain = program.command('domain').description('domain commands');
 
@@ -3263,11 +2860,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("domain.byApplicationId", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "domain.byApplicationId", method: "get" });
 		});
 
 	g_domain
@@ -3279,11 +2872,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("domain.byComposeId", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "domain.byComposeId", method: "get" });
 		});
 
 	g_domain
@@ -3295,11 +2884,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("domain.canGenerateTraefikMeDomains", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "domain.canGenerateTraefikMeDomains", method: "get" });
 		});
 
 	g_domain
@@ -3329,11 +2914,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["stripPath"] != null) opts["stripPath"] = opts["stripPath"] === true || opts["stripPath"] === "true";
 			if (opts["forwardAuthEnabled"] != null) opts["forwardAuthEnabled"] = opts["forwardAuthEnabled"] === true || opts["forwardAuthEnabled"] === "true";
 			const data = await apiPost("domain.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "domain.create", method: "post" });
 		});
 
 	g_domain
@@ -3345,11 +2926,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("domain.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "domain.delete", method: "post" });
 		});
 
 	g_domain
@@ -3362,11 +2939,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("domain.generateDomain", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "domain.generateDomain", method: "post" });
 		});
 
 	g_domain
@@ -3378,11 +2951,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("domain.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "domain.one", method: "get" });
+		});
+
+	g_domain
+		.command('restriction')
+		.description('domain restriction')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("domain.restriction", opts);
+			render(data, { json: jsonOutput, endpoint: "domain.restriction", method: "get" });
 		});
 
 	g_domain
@@ -3394,11 +2975,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("domain.toggleEnable", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "domain.toggleEnable", method: "post" });
 		});
 
 	g_domain
@@ -3428,11 +3005,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["forwardAuthEnabled"] != null) opts["forwardAuthEnabled"] = opts["forwardAuthEnabled"] === true || opts["forwardAuthEnabled"] === "true";
 			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
 			const data = await apiPost("domain.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "domain.update", method: "post" });
 		});
 
 	g_domain
@@ -3445,11 +3018,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("domain.validateDomain", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "domain.validateDomain", method: "post" });
 		});
 	const g_environment = program.command('environment').description('environment commands');
 
@@ -3462,11 +3031,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("environment.byProjectId", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "environment.byProjectId", method: "get" });
 		});
 
 	g_environment
@@ -3480,11 +3045,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("environment.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "environment.create", method: "post" });
 		});
 
 	g_environment
@@ -3498,11 +3059,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("environment.duplicate", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "environment.duplicate", method: "post" });
 		});
 
 	g_environment
@@ -3514,11 +3071,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("environment.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "environment.one", method: "get" });
 		});
 
 	g_environment
@@ -3530,11 +3083,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("environment.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "environment.remove", method: "post" });
 		});
 
 	g_environment
@@ -3552,11 +3101,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["limit"] != null) opts["limit"] = Number(opts["limit"]);
 			if (opts["offset"] != null) opts["offset"] = Number(opts["offset"]);
 			const data = await apiGet("environment.search", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "environment.search", method: "get" });
 		});
 
 	g_environment
@@ -3565,18 +3110,13 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--environmentId <value>', 'environmentId')
 		.option('--name <value>', 'name')
 		.option('--description <value>', 'description')
-		.option('--projectId <value>', 'projectId')
 		.option('--env <value>', 'env')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("environment.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "environment.update", method: "post" });
 		});
 	const g_forwardAuth = program.command('forward-auth').description('forward-auth commands');
 
@@ -3590,11 +3130,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("forwardAuth.deployOnServer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.deployOnServer", method: "post" });
 		});
 
 	g_forwardAuth
@@ -3606,11 +3142,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("forwardAuth.disable", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.disable", method: "post" });
 		});
 
 	g_forwardAuth
@@ -3622,11 +3154,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("forwardAuth.enable", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.enable", method: "post" });
 		});
 
 	g_forwardAuth
@@ -3638,11 +3166,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("forwardAuth.getAuthDomain", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.getAuthDomain", method: "get" });
 		});
 
 	g_forwardAuth
@@ -3654,11 +3178,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("forwardAuth.listProviders", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.listProviders", method: "get" });
 		});
 
 	g_forwardAuth
@@ -3670,11 +3190,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("forwardAuth.removeAuthDomain", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.removeAuthDomain", method: "post" });
 		});
 
 	g_forwardAuth
@@ -3686,11 +3202,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("forwardAuth.removeOnServer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.removeOnServer", method: "post" });
 		});
 
 	g_forwardAuth
@@ -3702,11 +3214,22 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("forwardAuth.serverStatus", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.serverStatus", method: "get" });
+		});
+
+	g_forwardAuth
+		.command('set-allowlist')
+		.description('forwardAuth setAllowlist')
+		.requiredOption('--applicationId <value>', 'applicationId')
+		.requiredOption('--emails <value>', 'emails')
+		.requiredOption('--groups <value>', 'groups')
+		.requiredOption('--emailDomains <value>', 'emailDomains')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("forwardAuth.setAllowlist", opts);
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.setAllowlist", method: "post" });
 		});
 
 	g_forwardAuth
@@ -3722,11 +3245,20 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["https"] != null) opts["https"] = opts["https"] === true || opts["https"] === "true";
 			const data = await apiPost("forwardAuth.setAuthDomain", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.setAuthDomain", method: "post" });
+		});
+
+	g_forwardAuth
+		.command('set-preview-enabled')
+		.description('forwardAuth setPreviewEnabled')
+		.requiredOption('--applicationId <value>', 'applicationId')
+		.requiredOption('--enabled', 'enabled')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
+			const data = await apiPost("forwardAuth.setPreviewEnabled", opts);
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.setPreviewEnabled", method: "post" });
 		});
 
 	g_forwardAuth
@@ -3738,11 +3270,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("forwardAuth.status", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "forwardAuth.status", method: "get" });
 		});
 	const g_gitea = program.command('gitea').description('gitea commands');
 
@@ -3770,11 +3298,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["expiresAt"] != null) opts["expiresAt"] = Number(opts["expiresAt"]);
 			if (opts["lastAuthenticatedAt"] != null) opts["lastAuthenticatedAt"] = Number(opts["lastAuthenticatedAt"]);
 			const data = await apiPost("gitea.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitea.create", method: "post" });
 		});
 
 	g_gitea
@@ -3788,11 +3312,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("gitea.getGiteaBranches", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitea.getGiteaBranches", method: "get" });
 		});
 
 	g_gitea
@@ -3804,11 +3324,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("gitea.getGiteaRepositories", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitea.getGiteaRepositories", method: "get" });
 		});
 
 	g_gitea
@@ -3820,11 +3336,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("gitea.getGiteaUrl", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitea.getGiteaUrl", method: "get" });
 		});
 
 	g_gitea
@@ -3836,11 +3348,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("gitea.giteaProviders", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitea.giteaProviders", method: "get" });
 		});
 
 	g_gitea
@@ -3852,11 +3360,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("gitea.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitea.one", method: "get" });
 		});
 
 	g_gitea
@@ -3869,11 +3373,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("gitea.testConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitea.testConnection", method: "post" });
 		});
 
 	g_gitea
@@ -3900,11 +3400,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["expiresAt"] != null) opts["expiresAt"] = Number(opts["expiresAt"]);
 			if (opts["lastAuthenticatedAt"] != null) opts["lastAuthenticatedAt"] = Number(opts["lastAuthenticatedAt"]);
 			const data = await apiPost("gitea.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitea.update", method: "post" });
 		});
 	const g_github = program.command('github').description('github commands');
 
@@ -3919,11 +3415,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("github.getGithubBranches", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "github.getGithubBranches", method: "get" });
 		});
 
 	g_github
@@ -3935,11 +3427,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("github.getGithubRepositories", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "github.getGithubRepositories", method: "get" });
 		});
 
 	g_github
@@ -3951,11 +3439,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("github.githubProviders", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "github.githubProviders", method: "get" });
 		});
 
 	g_github
@@ -3967,11 +3451,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("github.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "github.one", method: "get" });
 		});
 
 	g_github
@@ -3983,11 +3463,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("github.testConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "github.testConnection", method: "post" });
 		});
 
 	g_github
@@ -4002,11 +3478,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("github.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "github.update", method: "post" });
 		});
 	const g_gitlab = program.command('gitlab').description('gitlab commands');
 
@@ -4027,11 +3499,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("gitlab.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitlab.create", method: "post" });
 		});
 
 	g_gitlab
@@ -4046,11 +3514,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["id"] != null) opts["id"] = Number(opts["id"]);
 			const data = await apiGet("gitlab.getGitlabBranches", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitlab.getGitlabBranches", method: "get" });
 		});
 
 	g_gitlab
@@ -4062,11 +3526,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("gitlab.getGitlabRepositories", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitlab.getGitlabRepositories", method: "get" });
 		});
 
 	g_gitlab
@@ -4078,11 +3538,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("gitlab.gitlabProviders", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitlab.gitlabProviders", method: "get" });
 		});
 
 	g_gitlab
@@ -4094,11 +3550,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("gitlab.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitlab.one", method: "get" });
 		});
 
 	g_gitlab
@@ -4111,11 +3563,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("gitlab.testConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitlab.testConnection", method: "post" });
 		});
 
 	g_gitlab
@@ -4135,11 +3583,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("gitlab.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitlab.update", method: "post" });
 		});
 	const g_gitProvider = program.command('git-provider').description('git-provider commands');
 
@@ -4152,11 +3596,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("gitProvider.allForPermissions", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitProvider.allForPermissions", method: "get" });
 		});
 
 	g_gitProvider
@@ -4168,11 +3608,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("gitProvider.getAll", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitProvider.getAll", method: "get" });
 		});
 
 	g_gitProvider
@@ -4184,11 +3620,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("gitProvider.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitProvider.remove", method: "post" });
 		});
 
 	g_gitProvider
@@ -4201,11 +3633,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["sharedWithOrganization"] != null) opts["sharedWithOrganization"] = opts["sharedWithOrganization"] === true || opts["sharedWithOrganization"] === "true";
 			const data = await apiPost("gitProvider.toggleShare", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "gitProvider.toggleShare", method: "post" });
 		});
 	const g_libsql = program.command('libsql').description('libsql commands');
 
@@ -4219,11 +3647,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("libsql.changeStatus", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.changeStatus", method: "post" });
 		});
 
 	g_libsql
@@ -4245,11 +3669,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enableNamespaces"] != null) opts["enableNamespaces"] = opts["enableNamespaces"] === true || opts["enableNamespaces"] === "true";
 			const data = await apiPost("libsql.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.create", method: "post" });
 		});
 
 	g_libsql
@@ -4261,11 +3681,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("libsql.deploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.deploy", method: "post" });
 		});
 
 	g_libsql
@@ -4278,11 +3694,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("libsql.move", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.move", method: "post" });
 		});
 
 	g_libsql
@@ -4294,11 +3706,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("libsql.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.one", method: "get" });
 		});
 
 	g_libsql
@@ -4313,11 +3721,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["tail"] != null) opts["tail"] = Number(opts["tail"]);
 			const data = await apiGet("libsql.readLogs", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.readLogs", method: "get" });
 		});
 
 	g_libsql
@@ -4329,11 +3733,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("libsql.rebuild", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.rebuild", method: "post" });
 		});
 
 	g_libsql
@@ -4346,11 +3746,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("libsql.reload", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.reload", method: "post" });
 		});
 
 	g_libsql
@@ -4362,11 +3758,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("libsql.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.remove", method: "post" });
 		});
 
 	g_libsql
@@ -4379,11 +3771,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("libsql.saveEnvironment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.saveEnvironment", method: "post" });
 		});
 
 	g_libsql
@@ -4396,15 +3784,9 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
-			if (opts["externalGRPCPort"] != null) opts["externalGRPCPort"] = Number(opts["externalGRPCPort"]);
-			if (opts["externalAdminPort"] != null) opts["externalAdminPort"] = Number(opts["externalAdminPort"]);
+
 			const data = await apiPost("libsql.saveExternalPorts", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.saveExternalPorts", method: "post" });
 		});
 
 	g_libsql
@@ -4416,11 +3798,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("libsql.start", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.start", method: "post" });
 		});
 
 	g_libsql
@@ -4432,11 +3810,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("libsql.stop", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.stop", method: "post" });
 		});
 
 	g_libsql
@@ -4472,26 +3846,19 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--networkSwarm <value>', 'networkSwarm')
 		.option('--stopGracePeriodSwarm <value>', 'stopGracePeriodSwarm')
 		.option('--endpointSpecSwarm <value>', 'endpointSpecSwarm')
+		.option('--logDriverSwarm <value>', 'logDriverSwarm')
 		.option('--replicas <value>', 'replicas')
 		.option('--networkIds <value>', 'networkIds')
 		.option('--detachDokployNetwork', 'detachDokployNetwork')
 		.option('--createdAt <value>', 'createdAt')
-		.option('--environmentId <value>', 'environmentId')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enableNamespaces"] != null) opts["enableNamespaces"] = opts["enableNamespaces"] === true || opts["enableNamespaces"] === "true";
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
-			if (opts["externalGRPCPort"] != null) opts["externalGRPCPort"] = Number(opts["externalGRPCPort"]);
-			if (opts["externalAdminPort"] != null) opts["externalAdminPort"] = Number(opts["externalAdminPort"]);
 			if (opts["replicas"] != null) opts["replicas"] = Number(opts["replicas"]);
 			if (opts["detachDokployNetwork"] != null) opts["detachDokployNetwork"] = opts["detachDokployNetwork"] === true || opts["detachDokployNetwork"] === "true";
 			const data = await apiPost("libsql.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "libsql.update", method: "post" });
 		});
 	const g_licenseKey = program.command('license-key').description('license-key commands');
 
@@ -4504,11 +3871,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("licenseKey.activate", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "licenseKey.activate", method: "post" });
 		});
 
 	g_licenseKey
@@ -4520,11 +3883,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("licenseKey.deactivate", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "licenseKey.deactivate", method: "post" });
 		});
 
 	g_licenseKey
@@ -4536,11 +3895,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("licenseKey.getEnterpriseSettings", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "licenseKey.getEnterpriseSettings", method: "get" });
 		});
 
 	g_licenseKey
@@ -4552,11 +3907,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("licenseKey.haveValidLicenseKey", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "licenseKey.haveValidLicenseKey", method: "get" });
 		});
 
 	g_licenseKey
@@ -4568,11 +3919,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enableEnterpriseFeatures"] != null) opts["enableEnterpriseFeatures"] = opts["enableEnterpriseFeatures"] === true || opts["enableEnterpriseFeatures"] === "true";
 			const data = await apiPost("licenseKey.updateEnterpriseSettings", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "licenseKey.updateEnterpriseSettings", method: "post" });
 		});
 
 	g_licenseKey
@@ -4584,11 +3931,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("licenseKey.validate", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "licenseKey.validate", method: "post" });
 		});
 	const g_mariadb = program.command('mariadb').description('mariadb commands');
 
@@ -4603,11 +3946,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mariadb.changePassword", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.changePassword", method: "post" });
 		});
 
 	g_mariadb
@@ -4620,11 +3959,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mariadb.changeStatus", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.changeStatus", method: "post" });
 		});
 
 	g_mariadb
@@ -4645,11 +3980,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mariadb.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.create", method: "post" });
 		});
 
 	g_mariadb
@@ -4661,11 +3992,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mariadb.deploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.deploy", method: "post" });
 		});
 
 	g_mariadb
@@ -4678,11 +4005,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mariadb.move", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.move", method: "post" });
 		});
 
 	g_mariadb
@@ -4694,11 +4017,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("mariadb.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.one", method: "get" });
 		});
 
 	g_mariadb
@@ -4713,11 +4032,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["tail"] != null) opts["tail"] = Number(opts["tail"]);
 			const data = await apiGet("mariadb.readLogs", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.readLogs", method: "get" });
 		});
 
 	g_mariadb
@@ -4729,11 +4044,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mariadb.rebuild", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.rebuild", method: "post" });
 		});
 
 	g_mariadb
@@ -4746,11 +4057,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mariadb.reload", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.reload", method: "post" });
 		});
 
 	g_mariadb
@@ -4762,11 +4069,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mariadb.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.remove", method: "post" });
 		});
 
 	g_mariadb
@@ -4779,11 +4082,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mariadb.saveEnvironment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.saveEnvironment", method: "post" });
 		});
 
 	g_mariadb
@@ -4794,13 +4093,9 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
+
 			const data = await apiPost("mariadb.saveExternalPort", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.saveExternalPort", method: "post" });
 		});
 
 	g_mariadb
@@ -4820,11 +4115,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["limit"] != null) opts["limit"] = Number(opts["limit"]);
 			if (opts["offset"] != null) opts["offset"] = Number(opts["offset"]);
 			const data = await apiGet("mariadb.search", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.search", method: "get" });
 		});
 
 	g_mariadb
@@ -4836,11 +4127,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mariadb.start", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.start", method: "post" });
 		});
 
 	g_mariadb
@@ -4852,11 +4139,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mariadb.stop", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.stop", method: "post" });
 		});
 
 	g_mariadb
@@ -4878,6 +4161,7 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--memoryLimit <value>', 'memoryLimit')
 		.option('--cpuReservation <value>', 'cpuReservation')
 		.option('--cpuLimit <value>', 'cpuLimit')
+		.option('--shmSize <value>', 'shmSize')
 		.option('--externalPort <value>', 'externalPort')
 		.option('--applicationStatus <value>', 'applicationStatus (idle, running, done, error)')
 		.option('--healthCheckSwarm <value>', 'healthCheckSwarm')
@@ -4890,24 +4174,19 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--networkSwarm <value>', 'networkSwarm')
 		.option('--stopGracePeriodSwarm <value>', 'stopGracePeriodSwarm')
 		.option('--endpointSpecSwarm <value>', 'endpointSpecSwarm')
+		.option('--logDriverSwarm <value>', 'logDriverSwarm')
 		.option('--ulimitsSwarm <value>', 'ulimitsSwarm')
 		.option('--replicas <value>', 'replicas')
 		.option('--createdAt <value>', 'createdAt')
-		.option('--environmentId <value>', 'environmentId')
 		.option('--networkIds <value>', 'networkIds')
 		.option('--detachDokployNetwork', 'detachDokployNetwork')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
 			if (opts["replicas"] != null) opts["replicas"] = Number(opts["replicas"]);
 			if (opts["detachDokployNetwork"] != null) opts["detachDokployNetwork"] = opts["detachDokployNetwork"] === true || opts["detachDokployNetwork"] === "true";
 			const data = await apiPost("mariadb.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mariadb.update", method: "post" });
 		});
 	const g_mongo = program.command('mongo').description('mongo commands');
 
@@ -4921,11 +4200,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mongo.changePassword", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.changePassword", method: "post" });
 		});
 
 	g_mongo
@@ -4938,11 +4213,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mongo.changeStatus", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.changeStatus", method: "post" });
 		});
 
 	g_mongo
@@ -4962,11 +4233,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["replicaSets"] != null) opts["replicaSets"] = opts["replicaSets"] === true || opts["replicaSets"] === "true";
 			const data = await apiPost("mongo.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.create", method: "post" });
 		});
 
 	g_mongo
@@ -4978,11 +4245,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mongo.deploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.deploy", method: "post" });
 		});
 
 	g_mongo
@@ -4995,11 +4258,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mongo.move", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.move", method: "post" });
 		});
 
 	g_mongo
@@ -5011,11 +4270,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("mongo.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.one", method: "get" });
 		});
 
 	g_mongo
@@ -5030,11 +4285,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["tail"] != null) opts["tail"] = Number(opts["tail"]);
 			const data = await apiGet("mongo.readLogs", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.readLogs", method: "get" });
 		});
 
 	g_mongo
@@ -5046,11 +4297,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mongo.rebuild", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.rebuild", method: "post" });
 		});
 
 	g_mongo
@@ -5063,11 +4310,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mongo.reload", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.reload", method: "post" });
 		});
 
 	g_mongo
@@ -5079,11 +4322,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mongo.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.remove", method: "post" });
 		});
 
 	g_mongo
@@ -5096,11 +4335,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mongo.saveEnvironment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.saveEnvironment", method: "post" });
 		});
 
 	g_mongo
@@ -5111,13 +4346,9 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
+
 			const data = await apiPost("mongo.saveExternalPort", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.saveExternalPort", method: "post" });
 		});
 
 	g_mongo
@@ -5137,11 +4368,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["limit"] != null) opts["limit"] = Number(opts["limit"]);
 			if (opts["offset"] != null) opts["offset"] = Number(opts["offset"]);
 			const data = await apiGet("mongo.search", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.search", method: "get" });
 		});
 
 	g_mongo
@@ -5153,11 +4380,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mongo.start", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.start", method: "post" });
 		});
 
 	g_mongo
@@ -5169,11 +4392,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mongo.stop", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.stop", method: "post" });
 		});
 
 	g_mongo
@@ -5193,6 +4412,7 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--memoryLimit <value>', 'memoryLimit')
 		.option('--cpuReservation <value>', 'cpuReservation')
 		.option('--cpuLimit <value>', 'cpuLimit')
+		.option('--shmSize <value>', 'shmSize')
 		.option('--externalPort <value>', 'externalPort')
 		.option('--applicationStatus <value>', 'applicationStatus (idle, running, done, error)')
 		.option('--healthCheckSwarm <value>', 'healthCheckSwarm')
@@ -5205,26 +4425,21 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--networkSwarm <value>', 'networkSwarm')
 		.option('--stopGracePeriodSwarm <value>', 'stopGracePeriodSwarm')
 		.option('--endpointSpecSwarm <value>', 'endpointSpecSwarm')
+		.option('--logDriverSwarm <value>', 'logDriverSwarm')
 		.option('--ulimitsSwarm <value>', 'ulimitsSwarm')
 		.option('--replicas <value>', 'replicas')
 		.option('--createdAt <value>', 'createdAt')
-		.option('--environmentId <value>', 'environmentId')
 		.option('--replicaSets', 'replicaSets')
 		.option('--networkIds <value>', 'networkIds')
 		.option('--detachDokployNetwork', 'detachDokployNetwork')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
 			if (opts["replicas"] != null) opts["replicas"] = Number(opts["replicas"]);
 			if (opts["replicaSets"] != null) opts["replicaSets"] = opts["replicaSets"] === true || opts["replicaSets"] === "true";
 			if (opts["detachDokployNetwork"] != null) opts["detachDokployNetwork"] = opts["detachDokployNetwork"] === true || opts["detachDokployNetwork"] === "true";
 			const data = await apiPost("mongo.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mongo.update", method: "post" });
 		});
 	const g_mounts = program.command('mounts').description('mounts commands');
 
@@ -5237,11 +4452,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("mounts.allNamedByApplicationId", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mounts.allNamedByApplicationId", method: "get" });
 		});
 
 	g_mounts
@@ -5260,11 +4471,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mounts.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mounts.create", method: "post" });
 		});
 
 	g_mounts
@@ -5277,11 +4484,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("mounts.listByServiceId", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mounts.listByServiceId", method: "get" });
 		});
 
 	g_mounts
@@ -5293,11 +4496,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("mounts.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mounts.one", method: "get" });
+		});
+
+	g_mounts
+		.command('read-file-content')
+		.description('mounts readFileContent')
+		.requiredOption('--mountId <value>', 'mountId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("mounts.readFileContent", opts);
+			render(data, { json: jsonOutput, endpoint: "mounts.readFileContent", method: "get" });
 		});
 
 	g_mounts
@@ -5309,42 +4520,26 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mounts.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mounts.remove", method: "post" });
 		});
 
 	g_mounts
 		.command('update')
 		.description('mounts update')
-		.requiredOption('--mountId <value>', 'mountId')
 		.option('--type <value>', 'type (bind, volume, file)')
 		.option('--hostPath <value>', 'hostPath')
 		.option('--volumeName <value>', 'volumeName')
-		.option('--filePath <value>', 'filePath')
 		.option('--content <value>', 'content')
-		.option('--serviceType <value>', 'serviceType (application, postgres, mysql, mariadb, mongo, redis, compose, libsql)')
 		.option('--mountPath <value>', 'mountPath')
-		.option('--applicationId <value>', 'applicationId')
-		.option('--composeId <value>', 'composeId')
-		.option('--libsqlId <value>', 'libsqlId')
-		.option('--mariadbId <value>', 'mariadbId')
-		.option('--mongoId <value>', 'mongoId')
-		.option('--mysqlId <value>', 'mysqlId')
-		.option('--postgresId <value>', 'postgresId')
-		.option('--redisId <value>', 'redisId')
+		.option('--filePath <value>', 'filePath')
+		.requiredOption('--mountId <value>', 'mountId')
+		.option('--expectedContent <value>', 'expectedContent')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mounts.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mounts.update", method: "post" });
 		});
 	const g_mysql = program.command('mysql').description('mysql commands');
 
@@ -5359,11 +4554,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mysql.changePassword", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.changePassword", method: "post" });
 		});
 
 	g_mysql
@@ -5376,11 +4567,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mysql.changeStatus", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.changeStatus", method: "post" });
 		});
 
 	g_mysql
@@ -5401,11 +4588,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mysql.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.create", method: "post" });
 		});
 
 	g_mysql
@@ -5417,11 +4600,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mysql.deploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.deploy", method: "post" });
 		});
 
 	g_mysql
@@ -5434,11 +4613,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mysql.move", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.move", method: "post" });
 		});
 
 	g_mysql
@@ -5450,11 +4625,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("mysql.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.one", method: "get" });
 		});
 
 	g_mysql
@@ -5469,11 +4640,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["tail"] != null) opts["tail"] = Number(opts["tail"]);
 			const data = await apiGet("mysql.readLogs", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.readLogs", method: "get" });
 		});
 
 	g_mysql
@@ -5485,11 +4652,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mysql.rebuild", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.rebuild", method: "post" });
 		});
 
 	g_mysql
@@ -5502,11 +4665,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mysql.reload", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.reload", method: "post" });
 		});
 
 	g_mysql
@@ -5518,11 +4677,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mysql.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.remove", method: "post" });
 		});
 
 	g_mysql
@@ -5535,11 +4690,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mysql.saveEnvironment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.saveEnvironment", method: "post" });
 		});
 
 	g_mysql
@@ -5550,13 +4701,9 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
+
 			const data = await apiPost("mysql.saveExternalPort", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.saveExternalPort", method: "post" });
 		});
 
 	g_mysql
@@ -5576,11 +4723,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["limit"] != null) opts["limit"] = Number(opts["limit"]);
 			if (opts["offset"] != null) opts["offset"] = Number(opts["offset"]);
 			const data = await apiGet("mysql.search", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.search", method: "get" });
 		});
 
 	g_mysql
@@ -5592,11 +4735,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mysql.start", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.start", method: "post" });
 		});
 
 	g_mysql
@@ -5608,11 +4747,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("mysql.stop", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.stop", method: "post" });
 		});
 
 	g_mysql
@@ -5634,6 +4769,7 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--memoryLimit <value>', 'memoryLimit')
 		.option('--cpuReservation <value>', 'cpuReservation')
 		.option('--cpuLimit <value>', 'cpuLimit')
+		.option('--shmSize <value>', 'shmSize')
 		.option('--externalPort <value>', 'externalPort')
 		.option('--applicationStatus <value>', 'applicationStatus (idle, running, done, error)')
 		.option('--healthCheckSwarm <value>', 'healthCheckSwarm')
@@ -5646,24 +4782,19 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--networkSwarm <value>', 'networkSwarm')
 		.option('--stopGracePeriodSwarm <value>', 'stopGracePeriodSwarm')
 		.option('--endpointSpecSwarm <value>', 'endpointSpecSwarm')
+		.option('--logDriverSwarm <value>', 'logDriverSwarm')
 		.option('--ulimitsSwarm <value>', 'ulimitsSwarm')
 		.option('--replicas <value>', 'replicas')
 		.option('--createdAt <value>', 'createdAt')
-		.option('--environmentId <value>', 'environmentId')
 		.option('--networkIds <value>', 'networkIds')
 		.option('--detachDokployNetwork', 'detachDokployNetwork')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
 			if (opts["replicas"] != null) opts["replicas"] = Number(opts["replicas"]);
 			if (opts["detachDokployNetwork"] != null) opts["detachDokployNetwork"] = opts["detachDokployNetwork"] === true || opts["detachDokployNetwork"] === "true";
 			const data = await apiPost("mysql.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "mysql.update", method: "post" });
 		});
 	const g_network = program.command('network').description('network commands');
 
@@ -5676,11 +4807,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("network.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "network.all", method: "get" });
 		});
 
 	g_network
@@ -5703,11 +4830,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["enableIPv4"] != null) opts["enableIPv4"] = opts["enableIPv4"] === true || opts["enableIPv4"] === "true";
 			if (opts["enableIPv6"] != null) opts["enableIPv6"] = opts["enableIPv6"] === true || opts["enableIPv6"] === "true";
 			const data = await apiPost("network.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "network.create", method: "post" });
 		});
 
 	g_network
@@ -5720,11 +4843,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("network.import", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "network.import", method: "post" });
 		});
 
 	g_network
@@ -5736,11 +4855,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("network.inspect", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "network.inspect", method: "get" });
 		});
 
 	g_network
@@ -5752,11 +4867,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("network.networksToSync", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "network.networksToSync", method: "get" });
 		});
 
 	g_network
@@ -5768,11 +4879,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("network.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "network.one", method: "get" });
 		});
 
 	g_network
@@ -5784,11 +4891,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("network.recreate", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "network.recreate", method: "post" });
 		});
 
 	g_network
@@ -5800,11 +4903,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("network.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "network.remove", method: "post" });
 		});
 
 	g_network
@@ -5816,11 +4915,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("network.resync", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "network.resync", method: "post" });
 		});
 	const g_notification = program.command('notification').description('notification commands');
 
@@ -5833,11 +4928,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("notification.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.all", method: "get" });
 		});
 
 	g_notification
@@ -5866,11 +4957,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.createCustom", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createCustom", method: "post" });
 		});
 
 	g_notification
@@ -5900,11 +4987,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			if (opts["decoration"] != null) opts["decoration"] = opts["decoration"] === true || opts["decoration"] === "true";
 			const data = await apiPost("notification.createDiscord", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createDiscord", method: "post" });
 		});
 
 	g_notification
@@ -5938,11 +5021,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			if (opts["smtpPort"] != null) opts["smtpPort"] = Number(opts["smtpPort"]);
 			const data = await apiPost("notification.createEmail", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createEmail", method: "post" });
 		});
 
 	g_notification
@@ -5975,11 +5054,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["priority"] != null) opts["priority"] = Number(opts["priority"]);
 			if (opts["decoration"] != null) opts["decoration"] = opts["decoration"] === true || opts["decoration"] === "true";
 			const data = await apiPost("notification.createGotify", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createGotify", method: "post" });
 		});
 
 	g_notification
@@ -6007,11 +5082,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.createLark", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createLark", method: "post" });
 		});
 
 	g_notification
@@ -6041,11 +5112,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.createMattermost", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createMattermost", method: "post" });
 		});
 
 	g_notification
@@ -6077,11 +5144,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			if (opts["priority"] != null) opts["priority"] = Number(opts["priority"]);
 			const data = await apiPost("notification.createNtfy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createNtfy", method: "post" });
 		});
 
 	g_notification
@@ -6116,11 +5179,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["retry"] != null) opts["retry"] = Number(opts["retry"]);
 			if (opts["expire"] != null) opts["expire"] = Number(opts["expire"]);
 			const data = await apiPost("notification.createPushover", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createPushover", method: "post" });
 		});
 
 	g_notification
@@ -6150,11 +5209,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.createResend", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createResend", method: "post" });
 		});
 
 	g_notification
@@ -6183,11 +5238,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.createSlack", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createSlack", method: "post" });
 		});
 
 	g_notification
@@ -6215,11 +5266,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.createTeams", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createTeams", method: "post" });
 		});
 
 	g_notification
@@ -6249,11 +5296,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.createTelegram", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.createTelegram", method: "post" });
 		});
 
 	g_notification
@@ -6265,11 +5308,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("notification.getEmailProviders", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.getEmailProviders", method: "get" });
 		});
 
 	g_notification
@@ -6281,11 +5320,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("notification.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.one", method: "get" });
 		});
 
 	g_notification
@@ -6304,11 +5339,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["Value"] != null) opts["Value"] = Number(opts["Value"]);
 			if (opts["Threshold"] != null) opts["Threshold"] = Number(opts["Threshold"]);
 			const data = await apiPost("notification.receiveNotification", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.receiveNotification", method: "post" });
 		});
 
 	g_notification
@@ -6320,11 +5351,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("notification.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.remove", method: "post" });
 		});
 
 	g_notification
@@ -6337,11 +5364,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("notification.testCustomConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testCustomConnection", method: "post" });
 		});
 
 	g_notification
@@ -6354,11 +5377,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["decoration"] != null) opts["decoration"] = opts["decoration"] === true || opts["decoration"] === "true";
 			const data = await apiPost("notification.testDiscordConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testDiscordConnection", method: "post" });
 		});
 
 	g_notification
@@ -6375,11 +5394,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["smtpPort"] != null) opts["smtpPort"] = Number(opts["smtpPort"]);
 			const data = await apiPost("notification.testEmailConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testEmailConnection", method: "post" });
 		});
 
 	g_notification
@@ -6395,11 +5410,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["priority"] != null) opts["priority"] = Number(opts["priority"]);
 			if (opts["decoration"] != null) opts["decoration"] = opts["decoration"] === true || opts["decoration"] === "true";
 			const data = await apiPost("notification.testGotifyConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testGotifyConnection", method: "post" });
 		});
 
 	g_notification
@@ -6411,11 +5422,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("notification.testLarkConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testLarkConnection", method: "post" });
 		});
 
 	g_notification
@@ -6429,11 +5436,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("notification.testMattermostConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testMattermostConnection", method: "post" });
 		});
 
 	g_notification
@@ -6448,11 +5451,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["priority"] != null) opts["priority"] = Number(opts["priority"]);
 			const data = await apiPost("notification.testNtfyConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testNtfyConnection", method: "post" });
 		});
 
 	g_notification
@@ -6470,11 +5469,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["retry"] != null) opts["retry"] = Number(opts["retry"]);
 			if (opts["expire"] != null) opts["expire"] = Number(opts["expire"]);
 			const data = await apiPost("notification.testPushoverConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testPushoverConnection", method: "post" });
 		});
 
 	g_notification
@@ -6488,11 +5483,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("notification.testResendConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testResendConnection", method: "post" });
 		});
 
 	g_notification
@@ -6505,11 +5496,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("notification.testSlackConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testSlackConnection", method: "post" });
 		});
 
 	g_notification
@@ -6521,11 +5508,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("notification.testTeamsConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testTeamsConnection", method: "post" });
 		});
 
 	g_notification
@@ -6539,11 +5522,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("notification.testTelegramConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.testTelegramConnection", method: "post" });
 		});
 
 	g_notification
@@ -6575,11 +5554,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.updateCustom", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updateCustom", method: "post" });
 		});
 
 	g_notification
@@ -6612,11 +5587,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			if (opts["decoration"] != null) opts["decoration"] = opts["decoration"] === true || opts["decoration"] === "true";
 			const data = await apiPost("notification.updateDiscord", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updateDiscord", method: "post" });
 		});
 
 	g_notification
@@ -6653,11 +5624,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			if (opts["smtpPort"] != null) opts["smtpPort"] = Number(opts["smtpPort"]);
 			const data = await apiPost("notification.updateEmail", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updateEmail", method: "post" });
 		});
 
 	g_notification
@@ -6693,11 +5660,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["priority"] != null) opts["priority"] = Number(opts["priority"]);
 			if (opts["decoration"] != null) opts["decoration"] = opts["decoration"] === true || opts["decoration"] === "true";
 			const data = await apiPost("notification.updateGotify", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updateGotify", method: "post" });
 		});
 
 	g_notification
@@ -6728,11 +5691,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.updateLark", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updateLark", method: "post" });
 		});
 
 	g_notification
@@ -6765,11 +5724,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.updateMattermost", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updateMattermost", method: "post" });
 		});
 
 	g_notification
@@ -6804,11 +5759,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			if (opts["priority"] != null) opts["priority"] = Number(opts["priority"]);
 			const data = await apiPost("notification.updateNtfy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updateNtfy", method: "post" });
 		});
 
 	g_notification
@@ -6846,11 +5797,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.updatePushover", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updatePushover", method: "post" });
 		});
 
 	g_notification
@@ -6883,11 +5830,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.updateResend", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updateResend", method: "post" });
 		});
 
 	g_notification
@@ -6919,11 +5862,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.updateSlack", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updateSlack", method: "post" });
 		});
 
 	g_notification
@@ -6954,11 +5893,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.updateTeams", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updateTeams", method: "post" });
 		});
 
 	g_notification
@@ -6991,11 +5926,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["dockerCleanup"] != null) opts["dockerCleanup"] = opts["dockerCleanup"] === true || opts["dockerCleanup"] === "true";
 			if (opts["serverThreshold"] != null) opts["serverThreshold"] = opts["serverThreshold"] === true || opts["serverThreshold"] === "true";
 			const data = await apiPost("notification.updateTelegram", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "notification.updateTelegram", method: "post" });
 		});
 	const g_organization = program.command('organization').description('organization commands');
 
@@ -7008,11 +5939,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("organization.active", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "organization.active", method: "get" });
 		});
 
 	g_organization
@@ -7024,11 +5951,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("organization.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "organization.all", method: "get" });
 		});
 
 	g_organization
@@ -7040,11 +5963,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("organization.allInvitations", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "organization.allInvitations", method: "get" });
 		});
 
 	g_organization
@@ -7057,11 +5976,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("organization.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "organization.create", method: "post" });
 		});
 
 	g_organization
@@ -7073,11 +5988,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("organization.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "organization.delete", method: "post" });
 		});
 
 	g_organization
@@ -7090,11 +6001,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("organization.inviteMember", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "organization.inviteMember", method: "post" });
 		});
 
 	g_organization
@@ -7106,11 +6013,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("organization.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "organization.one", method: "get" });
 		});
 
 	g_organization
@@ -7122,11 +6025,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("organization.removeInvitation", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "organization.removeInvitation", method: "post" });
 		});
 
 	g_organization
@@ -7138,11 +6037,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("organization.setDefault", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "organization.setDefault", method: "post" });
+		});
+
+	g_organization
+		.command('sign-in-compliance')
+		.description('organization signInCompliance')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("organization.signInCompliance", opts);
+			render(data, { json: jsonOutput, endpoint: "organization.signInCompliance", method: "get" });
 		});
 
 	g_organization
@@ -7157,11 +6064,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("organization.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "organization.update", method: "post" });
 		});
 
 	g_organization
@@ -7174,11 +6077,31 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("organization.updateMemberRole", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "organization.updateMemberRole", method: "post" });
+		});
+
+	g_organization
+		.command('update-sensitive-action-verification')
+		.description('organization updateSensitiveActionVerification')
+		.requiredOption('--enabled', 'enabled')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
+			const data = await apiPost("organization.updateSensitiveActionVerification", opts);
+			render(data, { json: jsonOutput, endpoint: "organization.updateSensitiveActionVerification", method: "post" });
+		});
+
+	g_organization
+		.command('update-sign-in-requirement')
+		.description('organization updateSignInRequirement')
+		.requiredOption('--requirement <value>', 'requirement (none, two_factor, passkey)')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("organization.updateSignInRequirement", opts);
+			render(data, { json: jsonOutput, endpoint: "organization.updateSignInRequirement", method: "post" });
 		});
 	const g_overview = program.command('overview').description('overview commands');
 
@@ -7191,11 +6114,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("overview.backups", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "overview.backups", method: "get" });
 		});
 
 	g_overview
@@ -7207,11 +6126,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("overview.domains", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "overview.domains", method: "get" });
 		});
 
 	g_overview
@@ -7223,11 +6138,93 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("overview.services", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "overview.services", method: "get" });
+		});
+	const g_ownershipTransfer = program.command('ownership-transfer').description('ownership-transfer commands');
+
+	g_ownershipTransfer
+		.command('accept')
+		.description('ownershipTransfer accept')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("ownershipTransfer.accept", opts);
+			render(data, { json: jsonOutput, endpoint: "ownershipTransfer.accept", method: "post" });
+		});
+
+	g_ownershipTransfer
+		.command('cancel')
+		.description('ownershipTransfer cancel')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("ownershipTransfer.cancel", opts);
+			render(data, { json: jsonOutput, endpoint: "ownershipTransfer.cancel", method: "post" });
+		});
+
+	g_ownershipTransfer
+		.command('create')
+		.description('ownershipTransfer create')
+		.requiredOption('--email <value>', 'email')
+		.requiredOption('--password <value>', 'password')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("ownershipTransfer.create", opts);
+			render(data, { json: jsonOutput, endpoint: "ownershipTransfer.create", method: "post" });
+		});
+
+	g_ownershipTransfer
+		.command('decline')
+		.description('ownershipTransfer decline')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("ownershipTransfer.decline", opts);
+			render(data, { json: jsonOutput, endpoint: "ownershipTransfer.decline", method: "post" });
+		});
+
+	g_ownershipTransfer
+		.command('incoming')
+		.description('ownershipTransfer incoming')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("ownershipTransfer.incoming", opts);
+			render(data, { json: jsonOutput, endpoint: "ownershipTransfer.incoming", method: "get" });
+		});
+
+	g_ownershipTransfer
+		.command('recipients')
+		.description('ownershipTransfer recipients')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("ownershipTransfer.recipients", opts);
+			render(data, { json: jsonOutput, endpoint: "ownershipTransfer.recipients", method: "get" });
+		});
+
+	g_ownershipTransfer
+		.command('status')
+		.description('ownershipTransfer status')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("ownershipTransfer.status", opts);
+			render(data, { json: jsonOutput, endpoint: "ownershipTransfer.status", method: "get" });
 		});
 	const g_patch = program.command('patch').description('patch commands');
 
@@ -7241,11 +6238,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("patch.byEntityId", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.byEntityId", method: "get" });
 		});
 
 	g_patch
@@ -7257,11 +6250,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("patch.cleanPatchRepos", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.cleanPatchRepos", method: "post" });
 		});
 
 	g_patch
@@ -7278,11 +6267,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
 			const data = await apiPost("patch.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.create", method: "post" });
 		});
 
 	g_patch
@@ -7294,11 +6279,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("patch.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.delete", method: "post" });
 		});
 
 	g_patch
@@ -7311,11 +6292,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("patch.ensureRepo", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.ensureRepo", method: "post" });
 		});
 
 	g_patch
@@ -7329,11 +6306,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("patch.markFileForDeletion", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.markFileForDeletion", method: "post" });
 		});
 
 	g_patch
@@ -7345,11 +6318,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("patch.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.one", method: "get" });
 		});
 
 	g_patch
@@ -7363,11 +6332,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("patch.readRepoDirectories", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.readRepoDirectories", method: "get" });
 		});
 
 	g_patch
@@ -7381,11 +6346,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("patch.readRepoFile", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.readRepoFile", method: "get" });
 		});
 
 	g_patch
@@ -7401,11 +6362,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("patch.saveFileAsPatch", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.saveFileAsPatch", method: "post" });
 		});
 
 	g_patch
@@ -7418,11 +6375,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
 			const data = await apiPost("patch.toggleEnabled", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.toggleEnabled", method: "post" });
 		});
 
 	g_patch
@@ -7440,11 +6393,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
 			const data = await apiPost("patch.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "patch.update", method: "post" });
 		});
 	const g_port = program.command('port').description('port commands');
 
@@ -7462,11 +6411,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["publishedPort"] != null) opts["publishedPort"] = Number(opts["publishedPort"]);
 			if (opts["targetPort"] != null) opts["targetPort"] = Number(opts["targetPort"]);
 			const data = await apiPost("port.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "port.create", method: "post" });
 		});
 
 	g_port
@@ -7478,11 +6423,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("port.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "port.delete", method: "post" });
 		});
 
 	g_port
@@ -7494,11 +6435,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("port.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "port.one", method: "get" });
 		});
 
 	g_port
@@ -7515,11 +6452,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["publishedPort"] != null) opts["publishedPort"] = Number(opts["publishedPort"]);
 			if (opts["targetPort"] != null) opts["targetPort"] = Number(opts["targetPort"]);
 			const data = await apiPost("port.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "port.update", method: "post" });
 		});
 	const g_postgres = program.command('postgres').description('postgres commands');
 
@@ -7533,11 +6466,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("postgres.changePassword", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.changePassword", method: "post" });
 		});
 
 	g_postgres
@@ -7550,11 +6479,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("postgres.changeStatus", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.changeStatus", method: "post" });
 		});
 
 	g_postgres
@@ -7574,11 +6499,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("postgres.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.create", method: "post" });
 		});
 
 	g_postgres
@@ -7590,11 +6511,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("postgres.deploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.deploy", method: "post" });
 		});
 
 	g_postgres
@@ -7607,11 +6524,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("postgres.move", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.move", method: "post" });
 		});
 
 	g_postgres
@@ -7623,11 +6536,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("postgres.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.one", method: "get" });
 		});
 
 	g_postgres
@@ -7642,11 +6551,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["tail"] != null) opts["tail"] = Number(opts["tail"]);
 			const data = await apiGet("postgres.readLogs", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.readLogs", method: "get" });
 		});
 
 	g_postgres
@@ -7658,11 +6563,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("postgres.rebuild", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.rebuild", method: "post" });
 		});
 
 	g_postgres
@@ -7675,11 +6576,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("postgres.reload", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.reload", method: "post" });
 		});
 
 	g_postgres
@@ -7691,11 +6588,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("postgres.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.remove", method: "post" });
 		});
 
 	g_postgres
@@ -7708,11 +6601,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("postgres.saveEnvironment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.saveEnvironment", method: "post" });
 		});
 
 	g_postgres
@@ -7723,13 +6612,9 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
+
 			const data = await apiPost("postgres.saveExternalPort", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.saveExternalPort", method: "post" });
 		});
 
 	g_postgres
@@ -7749,11 +6634,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["limit"] != null) opts["limit"] = Number(opts["limit"]);
 			if (opts["offset"] != null) opts["offset"] = Number(opts["offset"]);
 			const data = await apiGet("postgres.search", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.search", method: "get" });
 		});
 
 	g_postgres
@@ -7765,11 +6646,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("postgres.start", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.start", method: "post" });
 		});
 
 	g_postgres
@@ -7781,11 +6658,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("postgres.stop", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.stop", method: "post" });
 		});
 
 	g_postgres
@@ -7807,6 +6680,7 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--memoryLimit <value>', 'memoryLimit')
 		.option('--cpuReservation <value>', 'cpuReservation')
 		.option('--cpuLimit <value>', 'cpuLimit')
+		.option('--shmSize <value>', 'shmSize')
 		.option('--applicationStatus <value>', 'applicationStatus (idle, running, done, error)')
 		.option('--healthCheckSwarm <value>', 'healthCheckSwarm')
 		.option('--restartPolicySwarm <value>', 'restartPolicySwarm')
@@ -7818,24 +6692,19 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--networkSwarm <value>', 'networkSwarm')
 		.option('--stopGracePeriodSwarm <value>', 'stopGracePeriodSwarm')
 		.option('--endpointSpecSwarm <value>', 'endpointSpecSwarm')
+		.option('--logDriverSwarm <value>', 'logDriverSwarm')
 		.option('--ulimitsSwarm <value>', 'ulimitsSwarm')
 		.option('--replicas <value>', 'replicas')
 		.option('--createdAt <value>', 'createdAt')
-		.option('--environmentId <value>', 'environmentId')
 		.option('--networkIds <value>', 'networkIds')
 		.option('--detachDokployNetwork', 'detachDokployNetwork')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
 			if (opts["replicas"] != null) opts["replicas"] = Number(opts["replicas"]);
 			if (opts["detachDokployNetwork"] != null) opts["detachDokployNetwork"] = opts["detachDokployNetwork"] === true || opts["detachDokployNetwork"] === "true";
 			const data = await apiPost("postgres.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "postgres.update", method: "post" });
 		});
 	const g_previewDeployment = program.command('preview-deployment').description('preview-deployment commands');
 
@@ -7848,11 +6717,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("previewDeployment.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "previewDeployment.all", method: "get" });
 		});
 
 	g_previewDeployment
@@ -7864,11 +6729,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("previewDeployment.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "previewDeployment.delete", method: "post" });
 		});
 
 	g_previewDeployment
@@ -7880,11 +6741,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("previewDeployment.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "previewDeployment.one", method: "get" });
 		});
 
 	g_previewDeployment
@@ -7898,11 +6755,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("previewDeployment.redeploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "previewDeployment.redeploy", method: "post" });
 		});
 	const g_project = program.command('project').description('project commands');
 
@@ -7915,11 +6768,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("project.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "project.all", method: "get" });
 		});
 
 	g_project
@@ -7931,11 +6780,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("project.allForPermissions", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "project.allForPermissions", method: "get" });
 		});
 
 	g_project
@@ -7947,11 +6792,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("project.completeOnboarding", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "project.completeOnboarding", method: "post" });
 		});
 
 	g_project
@@ -7965,11 +6806,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("project.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "project.create", method: "post" });
 		});
 
 	g_project
@@ -7987,11 +6824,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["includeServices"] != null) opts["includeServices"] = opts["includeServices"] === true || opts["includeServices"] === "true";
 			if (opts["duplicateInSameProject"] != null) opts["duplicateInSameProject"] = opts["duplicateInSameProject"] === true || opts["duplicateInSameProject"] === "true";
 			const data = await apiPost("project.duplicate", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "project.duplicate", method: "post" });
 		});
 
 	g_project
@@ -8003,11 +6836,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("project.homeStats", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "project.homeStats", method: "get" });
 		});
 
 	g_project
@@ -8019,11 +6848,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("project.onboardingStatus", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "project.onboardingStatus", method: "get" });
 		});
 
 	g_project
@@ -8035,11 +6860,22 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("project.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "project.one", method: "get" });
+		});
+
+	g_project
+		.command('reassign')
+		.description('project reassign')
+		.requiredOption('--userId <value>', 'userId')
+		.requiredOption('--projectIds <value>', 'projectIds')
+		.requiredOption('--environmentIds <value>', 'environmentIds')
+		.requiredOption('--services <value>', 'services')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("project.reassign", opts);
+			render(data, { json: jsonOutput, endpoint: "project.reassign", method: "post" });
 		});
 
 	g_project
@@ -8051,11 +6887,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("project.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "project.remove", method: "post" });
+		});
+
+	g_project
+		.command('save-onboarding-step')
+		.description('project saveOnboardingStep')
+		.requiredOption('--step <value>', 'step')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("project.saveOnboardingStep", opts);
+			render(data, { json: jsonOutput, endpoint: "project.saveOnboardingStep", method: "post" });
 		});
 
 	g_project
@@ -8072,11 +6916,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["limit"] != null) opts["limit"] = Number(opts["limit"]);
 			if (opts["offset"] != null) opts["offset"] = Number(opts["offset"]);
 			const data = await apiGet("project.search", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "project.search", method: "get" });
 		});
 
 	g_project
@@ -8085,19 +6925,55 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--projectId <value>', 'projectId')
 		.option('--name <value>', 'name')
 		.option('--description <value>', 'description')
-		.option('--createdAt <value>', 'createdAt')
-		.option('--organizationId <value>', 'organizationId')
 		.option('--env <value>', 'env')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("project.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "project.update", method: "post" });
+		});
+	const g_projectExportImport = program.command('project-export-import').description('project-export-import commands');
+
+	g_projectExportImport
+		.command('export')
+		.description('projectExportImport export')
+		.requiredOption('--projectId <value>', 'projectId')
+		.option('--serviceIds <value>', 'serviceIds')
+		.requiredOption('--passphrase <value>', 'passphrase')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("projectExportImport.export", opts);
+			render(data, { json: jsonOutput, endpoint: "projectExportImport.export", method: "post" });
+		});
+
+	g_projectExportImport
+		.command('import')
+		.description('projectExportImport import')
+		.requiredOption('--bundle <value>', 'bundle')
+		.requiredOption('--passphrase <value>', 'passphrase')
+		.option('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("projectExportImport.import", opts);
+			render(data, { json: jsonOutput, endpoint: "projectExportImport.import", method: "post" });
+		});
+
+	g_projectExportImport
+		.command('import-preview')
+		.description('projectExportImport importPreview')
+		.requiredOption('--bundle <value>', 'bundle')
+		.requiredOption('--passphrase <value>', 'passphrase')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("projectExportImport.importPreview", opts);
+			render(data, { json: jsonOutput, endpoint: "projectExportImport.importPreview", method: "post" });
 		});
 	const g_redirects = program.command('redirects').description('redirects commands');
 
@@ -8113,11 +6989,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["permanent"] != null) opts["permanent"] = opts["permanent"] === true || opts["permanent"] === "true";
 			const data = await apiPost("redirects.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redirects.create", method: "post" });
 		});
 
 	g_redirects
@@ -8129,11 +7001,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redirects.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redirects.delete", method: "post" });
 		});
 
 	g_redirects
@@ -8145,11 +7013,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("redirects.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redirects.one", method: "get" });
 		});
 
 	g_redirects
@@ -8164,11 +7028,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["permanent"] != null) opts["permanent"] = opts["permanent"] === true || opts["permanent"] === "true";
 			const data = await apiPost("redirects.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redirects.update", method: "post" });
 		});
 	const g_redis = program.command('redis').description('redis commands');
 
@@ -8182,11 +7042,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redis.changePassword", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.changePassword", method: "post" });
 		});
 
 	g_redis
@@ -8199,11 +7055,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redis.changeStatus", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.changeStatus", method: "post" });
 		});
 
 	g_redis
@@ -8221,11 +7073,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redis.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.create", method: "post" });
 		});
 
 	g_redis
@@ -8237,11 +7085,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redis.deploy", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.deploy", method: "post" });
 		});
 
 	g_redis
@@ -8254,11 +7098,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redis.move", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.move", method: "post" });
 		});
 
 	g_redis
@@ -8270,11 +7110,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("redis.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.one", method: "get" });
 		});
 
 	g_redis
@@ -8289,11 +7125,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["tail"] != null) opts["tail"] = Number(opts["tail"]);
 			const data = await apiGet("redis.readLogs", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.readLogs", method: "get" });
 		});
 
 	g_redis
@@ -8305,11 +7137,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redis.rebuild", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.rebuild", method: "post" });
 		});
 
 	g_redis
@@ -8322,11 +7150,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redis.reload", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.reload", method: "post" });
 		});
 
 	g_redis
@@ -8338,11 +7162,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redis.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.remove", method: "post" });
 		});
 
 	g_redis
@@ -8355,11 +7175,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redis.saveEnvironment", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.saveEnvironment", method: "post" });
 		});
 
 	g_redis
@@ -8370,13 +7186,9 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
+
 			const data = await apiPost("redis.saveExternalPort", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.saveExternalPort", method: "post" });
 		});
 
 	g_redis
@@ -8396,11 +7208,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["limit"] != null) opts["limit"] = Number(opts["limit"]);
 			if (opts["offset"] != null) opts["offset"] = Number(opts["offset"]);
 			const data = await apiGet("redis.search", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.search", method: "get" });
 		});
 
 	g_redis
@@ -8412,11 +7220,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redis.start", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.start", method: "post" });
 		});
 
 	g_redis
@@ -8428,11 +7232,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("redis.stop", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.stop", method: "post" });
 		});
 
 	g_redis
@@ -8451,6 +7251,7 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--memoryLimit <value>', 'memoryLimit')
 		.option('--cpuReservation <value>', 'cpuReservation')
 		.option('--cpuLimit <value>', 'cpuLimit')
+		.option('--shmSize <value>', 'shmSize')
 		.option('--externalPort <value>', 'externalPort')
 		.option('--createdAt <value>', 'createdAt')
 		.option('--applicationStatus <value>', 'applicationStatus (idle, running, done, error)')
@@ -8464,23 +7265,18 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--networkSwarm <value>', 'networkSwarm')
 		.option('--stopGracePeriodSwarm <value>', 'stopGracePeriodSwarm')
 		.option('--endpointSpecSwarm <value>', 'endpointSpecSwarm')
+		.option('--logDriverSwarm <value>', 'logDriverSwarm')
 		.option('--ulimitsSwarm <value>', 'ulimitsSwarm')
 		.option('--replicas <value>', 'replicas')
-		.option('--environmentId <value>', 'environmentId')
 		.option('--networkIds <value>', 'networkIds')
 		.option('--detachDokployNetwork', 'detachDokployNetwork')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["externalPort"] != null) opts["externalPort"] = Number(opts["externalPort"]);
 			if (opts["replicas"] != null) opts["replicas"] = Number(opts["replicas"]);
 			if (opts["detachDokployNetwork"] != null) opts["detachDokployNetwork"] = opts["detachDokployNetwork"] === true || opts["detachDokployNetwork"] === "true";
 			const data = await apiPost("redis.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "redis.update", method: "post" });
 		});
 	const g_registry = program.command('registry').description('registry commands');
 
@@ -8493,11 +7289,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("registry.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "registry.all", method: "get" });
 		});
 
 	g_registry
@@ -8515,11 +7307,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("registry.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "registry.create", method: "post" });
 		});
 
 	g_registry
@@ -8531,11 +7319,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("registry.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "registry.one", method: "get" });
 		});
 
 	g_registry
@@ -8547,11 +7331,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("registry.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "registry.remove", method: "post" });
 		});
 
 	g_registry
@@ -8569,11 +7349,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("registry.testRegistry", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "registry.testRegistry", method: "post" });
 		});
 
 	g_registry
@@ -8586,11 +7362,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("registry.testRegistryById", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "registry.testRegistryById", method: "post" });
 		});
 
 	g_registry
@@ -8602,20 +7374,14 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--username <value>', 'username')
 		.option('--password <value>', 'password')
 		.option('--registryUrl <value>', 'registryUrl')
-		.option('--createdAt <value>', 'createdAt')
 		.option('--registryType <value>', 'registryType (cloud)')
-		.option('--organizationId <value>', 'organizationId')
 		.option('--serverId <value>', 'serverId')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("registry.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "registry.update", method: "post" });
 		});
 	const g_rollback = program.command('rollback').description('rollback commands');
 
@@ -8628,11 +7394,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("rollback.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "rollback.delete", method: "post" });
 		});
 
 	g_rollback
@@ -8644,11 +7406,168 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("rollback.rollback", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "rollback.rollback", method: "post" });
+		});
+	const g_sandbox = program.command('sandbox').description('sandbox commands');
+
+	g_sandbox
+		.command('create')
+		.description('sandbox create')
+		.option('--name <value>', 'name')
+		.option('--template <value>', 'template (base, alpine, python, node, bun, deno, go, rust, ruby, java, php)')
+		.option('--image <value>', 'image')
+		.option('--serverId <value>', 'serverId')
+		.option('--cpu <value>', 'cpu')
+		.option('--memoryMb <value>', 'memoryMb')
+		.option('--pidsLimit <value>', 'pidsLimit')
+		.option('--timeoutMs <value>', 'timeoutMs')
+		.option('--maxLifetimeMs <value>', 'maxLifetimeMs')
+		.option('--networkMode <value>', 'networkMode (isolated, internet)')
+		.option('--envVars <value>', 'envVars')
+		.option('--workdir <value>', 'workdir')
+		.option('--runtime <value>', 'runtime')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["cpu"] != null) opts["cpu"] = Number(opts["cpu"]);
+			if (opts["memoryMb"] != null) opts["memoryMb"] = Number(opts["memoryMb"]);
+			if (opts["pidsLimit"] != null) opts["pidsLimit"] = Number(opts["pidsLimit"]);
+			if (opts["timeoutMs"] != null) opts["timeoutMs"] = Number(opts["timeoutMs"]);
+			if (opts["maxLifetimeMs"] != null) opts["maxLifetimeMs"] = Number(opts["maxLifetimeMs"]);
+			const data = await apiPost("sandbox.create", opts);
+			render(data, { json: jsonOutput, endpoint: "sandbox.create", method: "post" });
+		});
+
+	g_sandbox
+		.command('exec')
+		.description('sandbox exec')
+		.requiredOption('--sandboxId <value>', 'sandboxId')
+		.requiredOption('--cmd <value>', 'cmd')
+		.option('--cwd <value>', 'cwd')
+		.option('--env <value>', 'env')
+		.option('--timeoutMs <value>', 'timeoutMs')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["timeoutMs"] != null) opts["timeoutMs"] = Number(opts["timeoutMs"]);
+			const data = await apiPost("sandbox.exec", opts);
+			render(data, { json: jsonOutput, endpoint: "sandbox.exec", method: "post" });
+		});
+
+	g_sandbox
+		.command('kill')
+		.description('sandbox kill')
+		.requiredOption('--sandboxId <value>', 'sandboxId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("sandbox.kill", opts);
+			render(data, { json: jsonOutput, endpoint: "sandbox.kill", method: "post" });
+		});
+
+	g_sandbox
+		.command('list')
+		.description('sandbox list')
+		.option('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("sandbox.list", opts);
+			render(data, { json: jsonOutput, endpoint: "sandbox.list", method: "get" });
+		});
+
+	g_sandbox
+		.command('list-files')
+		.description('sandbox listFiles')
+		.requiredOption('--sandboxId <value>', 'sandboxId')
+		.option('--path <value>', 'path')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("sandbox.listFiles", opts);
+			render(data, { json: jsonOutput, endpoint: "sandbox.listFiles", method: "get" });
+		});
+
+	g_sandbox
+		.command('one')
+		.description('sandbox one')
+		.requiredOption('--sandboxId <value>', 'sandboxId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("sandbox.one", opts);
+			render(data, { json: jsonOutput, endpoint: "sandbox.one", method: "get" });
+		});
+
+	g_sandbox
+		.command('read-file')
+		.description('sandbox readFile')
+		.requiredOption('--sandboxId <value>', 'sandboxId')
+		.requiredOption('--path <value>', 'path')
+		.option('--encoding <value>', 'encoding (utf8, base64)')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("sandbox.readFile", opts);
+			render(data, { json: jsonOutput, endpoint: "sandbox.readFile", method: "get" });
+		});
+
+	g_sandbox
+		.command('remove')
+		.description('sandbox remove')
+		.requiredOption('--sandboxId <value>', 'sandboxId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("sandbox.remove", opts);
+			render(data, { json: jsonOutput, endpoint: "sandbox.remove", method: "post" });
+		});
+
+	g_sandbox
+		.command('set-timeout')
+		.description('sandbox setTimeout')
+		.requiredOption('--sandboxId <value>', 'sandboxId')
+		.requiredOption('--timeoutMs <value>', 'timeoutMs')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["timeoutMs"] != null) opts["timeoutMs"] = Number(opts["timeoutMs"]);
+			const data = await apiPost("sandbox.setTimeout", opts);
+			render(data, { json: jsonOutput, endpoint: "sandbox.setTimeout", method: "post" });
+		});
+
+	g_sandbox
+		.command('templates')
+		.description('sandbox templates')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("sandbox.templates", opts);
+			render(data, { json: jsonOutput, endpoint: "sandbox.templates", method: "get" });
+		});
+
+	g_sandbox
+		.command('write-file')
+		.description('sandbox writeFile')
+		.requiredOption('--sandboxId <value>', 'sandboxId')
+		.requiredOption('--path <value>', 'path')
+		.requiredOption('--content <value>', 'content')
+		.option('--encoding <value>', 'encoding (utf8, base64)')
+		.option('--mode <value>', 'mode')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["mode"] != null) opts["mode"] = Number(opts["mode"]);
+			const data = await apiPost("sandbox.writeFile", opts);
+			render(data, { json: jsonOutput, endpoint: "sandbox.writeFile", method: "post" });
 		});
 	const g_schedule = program.command('schedule').description('schedule commands');
 
@@ -8659,7 +7578,6 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--name <value>', 'name')
 		.option('--description <value>', 'description')
 		.requiredOption('--cronExpression <value>', 'cronExpression')
-		.option('--appName <value>', 'appName')
 		.option('--serviceName <value>', 'serviceName')
 		.option('--shellType <value>', 'shellType (bash, sh)')
 		.option('--scheduleType <value>', 'scheduleType (application, compose, server, dokploy-server)')
@@ -8668,7 +7586,6 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--applicationId <value>', 'applicationId')
 		.option('--composeId <value>', 'composeId')
 		.option('--serverId <value>', 'serverId')
-		.option('--organizationId <value>', 'organizationId')
 		.option('--enabled', 'enabled')
 		.option('--timezone <value>', 'timezone')
 		.option('--createdAt <value>', 'createdAt')
@@ -8677,11 +7594,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
 			const data = await apiPost("schedule.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "schedule.create", method: "post" });
 		});
 
 	g_schedule
@@ -8693,11 +7606,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("schedule.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "schedule.delete", method: "post" });
 		});
 
 	g_schedule
@@ -8710,11 +7619,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("schedule.list", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "schedule.list", method: "get" });
 		});
 
 	g_schedule
@@ -8726,11 +7631,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("schedule.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "schedule.one", method: "get" });
 		});
 
 	g_schedule
@@ -8742,11 +7643,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("schedule.runManually", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "schedule.runManually", method: "post" });
 		});
 
 	g_schedule
@@ -8756,7 +7653,6 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--name <value>', 'name')
 		.option('--description <value>', 'description')
 		.requiredOption('--cronExpression <value>', 'cronExpression')
-		.option('--appName <value>', 'appName')
 		.option('--serviceName <value>', 'serviceName')
 		.option('--shellType <value>', 'shellType (bash, sh)')
 		.option('--scheduleType <value>', 'scheduleType (application, compose, server, dokploy-server)')
@@ -8765,7 +7661,6 @@ export function registerGeneratedCommands(program: Command) {
 		.option('--applicationId <value>', 'applicationId')
 		.option('--composeId <value>', 'composeId')
 		.option('--serverId <value>', 'serverId')
-		.option('--organizationId <value>', 'organizationId')
 		.option('--enabled', 'enabled')
 		.option('--timezone <value>', 'timezone')
 		.option('--createdAt <value>', 'createdAt')
@@ -8774,11 +7669,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
 			const data = await apiPost("schedule.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "schedule.update", method: "post" });
 		});
 	const g_scim = program.command('scim').description('scim commands');
 
@@ -8791,11 +7682,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("scim.deleteProvider", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "scim.deleteProvider", method: "post" });
 		});
 
 	g_scim
@@ -8807,11 +7694,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("scim.generateToken", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "scim.generateToken", method: "post" });
 		});
 
 	g_scim
@@ -8823,11 +7706,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("scim.listProviders", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "scim.listProviders", method: "get" });
 		});
 	const g_security = program.command('security').description('security commands');
 
@@ -8842,11 +7721,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("security.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "security.create", method: "post" });
 		});
 
 	g_security
@@ -8858,11 +7733,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("security.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "security.delete", method: "post" });
 		});
 
 	g_security
@@ -8874,11 +7745,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("security.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "security.one", method: "get" });
 		});
 
 	g_security
@@ -8892,11 +7759,45 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("security.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "security.update", method: "post" });
+		});
+	const g_sensitiveAction = program.command('sensitive-action').description('sensitive-action commands');
+
+	g_sensitiveAction
+		.command('ensure-verified')
+		.description('sensitiveAction ensureVerified')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("sensitiveAction.ensureVerified", opts);
+			render(data, { json: jsonOutput, endpoint: "sensitiveAction.ensureVerified", method: "post" });
+		});
+
+	g_sensitiveAction
+		.command('methods')
+		.description('sensitiveAction methods')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("sensitiveAction.methods", opts);
+			render(data, { json: jsonOutput, endpoint: "sensitiveAction.methods", method: "get" });
+		});
+
+	g_sensitiveAction
+		.command('verify-password')
+		.description('sensitiveAction verifyPassword')
+		.requiredOption('--password <value>', 'password')
+		.option('--totpCode <value>', 'totpCode')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("sensitiveAction.verifyPassword", opts);
+			render(data, { json: jsonOutput, endpoint: "sensitiveAction.verifyPassword", method: "post" });
 		});
 	const g_server = program.command('server').description('server commands');
 
@@ -8909,11 +7810,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.all", method: "get" });
 		});
 
 	g_server
@@ -8925,11 +7822,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.allForPermissions", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.allForPermissions", method: "get" });
 		});
 
 	g_server
@@ -8941,11 +7834,31 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.buildServers", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.buildServers", method: "get" });
+		});
+
+	g_server
+		.command('connect-failure')
+		.description('server connectFailure')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("server.connectFailure", opts);
+			render(data, { json: jsonOutput, endpoint: "server.connectFailure", method: "get" });
+		});
+
+	g_server
+		.command('connect-status')
+		.description('server connectStatus')
+		.requiredOption('--sshKeyId <value>', 'sshKeyId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("server.connectStatus", opts);
+			render(data, { json: jsonOutput, endpoint: "server.connectStatus", method: "get" });
 		});
 
 	g_server
@@ -8957,11 +7870,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.count", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.count", method: "get" });
 		});
 
 	g_server
@@ -8981,11 +7890,24 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["port"] != null) opts["port"] = Number(opts["port"]);
 			if (opts["enableDockerCleanup"] != null) opts["enableDockerCleanup"] = opts["enableDockerCleanup"] === true || opts["enableDockerCleanup"] === "true";
 			const data = await apiPost("server.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.create", method: "post" });
+		});
+
+	g_server
+		.command('generate-connect-command')
+		.description('server generateConnectCommand')
+		.requiredOption('--name <value>', 'name')
+		.option('--description <value>', 'description')
+		.option('--serverType <value>', 'serverType (deploy, build)')
+		.option('--enableDockerCleanup', 'enableDockerCleanup')
+		.option('--onboarding', 'onboarding')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["enableDockerCleanup"] != null) opts["enableDockerCleanup"] = opts["enableDockerCleanup"] === true || opts["enableDockerCleanup"] === "true";
+			if (opts["onboarding"] != null) opts["onboarding"] = opts["onboarding"] === true || opts["onboarding"] === "true";
+			const data = await apiPost("server.generateConnectCommand", opts);
+			render(data, { json: jsonOutput, endpoint: "server.generateConnectCommand", method: "post" });
 		});
 
 	g_server
@@ -8997,11 +7919,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.getDefaultCommand", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.getDefaultCommand", method: "get" });
 		});
 
 	g_server
@@ -9015,11 +7933,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.getServerMetrics", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.getServerMetrics", method: "get" });
 		});
 
 	g_server
@@ -9031,11 +7945,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.getServerTime", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.getServerTime", method: "get" });
 		});
 
 	g_server
@@ -9047,11 +7957,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.getServices", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.getServices", method: "get" });
 		});
 
 	g_server
@@ -9063,11 +7969,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.one", method: "get" });
 		});
 
 	g_server
@@ -9079,11 +7981,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.publicIp", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.publicIp", method: "get" });
 		});
 
 	g_server
@@ -9095,11 +7993,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("server.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.remove", method: "post" });
 		});
 
 	g_server
@@ -9111,11 +8005,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.security", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.security", method: "get" });
 		});
 
 	g_server
@@ -9127,11 +8017,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("server.setup", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.setup", method: "post" });
+		});
+
+	g_server
+		.command('setup-log')
+		.description('server setupLog')
+		.requiredOption('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("server.setupLog", opts);
+			render(data, { json: jsonOutput, endpoint: "server.setupLog", method: "get" });
 		});
 
 	g_server
@@ -9144,11 +8042,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("server.setupMonitoring", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.setupMonitoring", method: "post" });
 		});
 
 	g_server
@@ -9170,11 +8064,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["port"] != null) opts["port"] = Number(opts["port"]);
 			if (opts["enableDockerCleanup"] != null) opts["enableDockerCleanup"] = opts["enableDockerCleanup"] === true || opts["enableDockerCleanup"] === "true";
 			const data = await apiPost("server.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.update", method: "post" });
 		});
 
 	g_server
@@ -9187,11 +8077,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["buildsConcurrency"] != null) opts["buildsConcurrency"] = Number(opts["buildsConcurrency"]);
 			const data = await apiPost("server.updateBuildsConcurrency", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.updateBuildsConcurrency", method: "post" });
 		});
 
 	g_server
@@ -9203,11 +8089,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.validate", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.validate", method: "get" });
 		});
 
 	g_server
@@ -9219,11 +8101,169 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("server.withSSHKey", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "server.withSSHKey", method: "get" });
+		});
+	const g_serverSecurity = program.command('server-security').description('server-security commands');
+
+	g_serverSecurity
+		.command('activity')
+		.description('serverSecurity activity')
+		.requiredOption('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("serverSecurity.activity", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.activity", method: "get" });
+		});
+
+	g_serverSecurity
+		.command('ban-ip')
+		.description('serverSecurity banIp')
+		.requiredOption('--serverId <value>', 'serverId')
+		.requiredOption('--ip <value>', 'ip')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("serverSecurity.banIp", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.banIp", method: "post" });
+		});
+
+	g_serverSecurity
+		.command('configure-fail2ban')
+		.description('serverSecurity configureFail2ban')
+		.requiredOption('--serverId <value>', 'serverId')
+		.requiredOption('--bantime <value>', 'bantime')
+		.requiredOption('--findtime <value>', 'findtime')
+		.requiredOption('--maxretry <value>', 'maxretry')
+		.requiredOption('--ignoreip <value>', 'ignoreip')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["bantime"] != null) opts["bantime"] = Number(opts["bantime"]);
+			if (opts["findtime"] != null) opts["findtime"] = Number(opts["findtime"]);
+			if (opts["maxretry"] != null) opts["maxretry"] = Number(opts["maxretry"]);
+			const data = await apiPost("serverSecurity.configureFail2ban", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.configureFail2ban", method: "post" });
+		});
+
+	g_serverSecurity
+		.command('disconnect-session')
+		.description('serverSecurity disconnectSession')
+		.requiredOption('--serverId <value>', 'serverId')
+		.requiredOption('--terminal <value>', 'terminal')
+		.option('--banIp <value>', 'banIp')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("serverSecurity.disconnectSession", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.disconnectSession", method: "post" });
+		});
+
+	g_serverSecurity
+		.command('exposed-ports')
+		.description('serverSecurity exposedPorts')
+		.requiredOption('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("serverSecurity.exposedPorts", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.exposedPorts", method: "get" });
+		});
+
+	g_serverSecurity
+		.command('fail2ban-status')
+		.description('serverSecurity fail2banStatus')
+		.requiredOption('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("serverSecurity.fail2banStatus", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.fail2banStatus", method: "get" });
+		});
+
+	g_serverSecurity
+		.command('pending-updates')
+		.description('serverSecurity pendingUpdates')
+		.requiredOption('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("serverSecurity.pendingUpdates", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.pendingUpdates", method: "get" });
+		});
+
+	g_serverSecurity
+		.command('remove-authorized-key')
+		.description('serverSecurity removeAuthorizedKey')
+		.requiredOption('--serverId <value>', 'serverId')
+		.requiredOption('--fingerprint <value>', 'fingerprint')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("serverSecurity.removeAuthorizedKey", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.removeAuthorizedKey", method: "post" });
+		});
+
+	g_serverSecurity
+		.command('set-fail2ban-enabled')
+		.description('serverSecurity setFail2banEnabled')
+		.requiredOption('--serverId <value>', 'serverId')
+		.requiredOption('--enabled', 'enabled')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
+			const data = await apiPost("serverSecurity.setFail2banEnabled", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.setFail2banEnabled", method: "post" });
+		});
+
+	g_serverSecurity
+		.command('ssh-security')
+		.description('serverSecurity sshSecurity')
+		.requiredOption('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("serverSecurity.sshSecurity", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.sshSecurity", method: "get" });
+		});
+
+	g_serverSecurity
+		.command('unban-ip')
+		.description('serverSecurity unbanIp')
+		.requiredOption('--serverId <value>', 'serverId')
+		.requiredOption('--jail <value>', 'jail')
+		.requiredOption('--ip <value>', 'ip')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("serverSecurity.unbanIp", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.unbanIp", method: "post" });
+		});
+
+	g_serverSecurity
+		.command('update-ssh-settings')
+		.description('serverSecurity updateSshSettings')
+		.requiredOption('--serverId <value>', 'serverId')
+		.requiredOption('--passwordAuthentication', 'passwordAuthentication')
+		.requiredOption('--permitRootLogin <value>', 'permitRootLogin (yes, prohibit-password, no)')
+		.requiredOption('--maxAuthTries <value>', 'maxAuthTries')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["passwordAuthentication"] != null) opts["passwordAuthentication"] = opts["passwordAuthentication"] === true || opts["passwordAuthentication"] === "true";
+			if (opts["maxAuthTries"] != null) opts["maxAuthTries"] = Number(opts["maxAuthTries"]);
+			const data = await apiPost("serverSecurity.updateSshSettings", opts);
+			render(data, { json: jsonOutput, endpoint: "serverSecurity.updateSshSettings", method: "post" });
 		});
 	const g_settings = program.command('settings').description('settings commands');
 
@@ -9239,11 +8279,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["https"] != null) opts["https"] = opts["https"] === true || opts["https"] === "true";
 			const data = await apiPost("settings.assignDomainServer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.assignDomainServer", method: "post" });
+		});
+
+	g_settings
+		.command('certificate-conflicts')
+		.description('settings certificateConflicts')
+		.option('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("settings.certificateConflicts", opts);
+			render(data, { json: jsonOutput, endpoint: "settings.certificateConflicts", method: "get" });
 		});
 
 	g_settings
@@ -9255,11 +8303,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.checkGPUStatus", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.checkGPUStatus", method: "get" });
 		});
 
 	g_settings
@@ -9271,11 +8315,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.checkInfrastructureHealth", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.checkInfrastructureHealth", method: "get" });
 		});
 
 	g_settings
@@ -9287,11 +8327,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.cleanAll", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.cleanAll", method: "post" });
 		});
 
 	g_settings
@@ -9303,11 +8339,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.cleanAllDeploymentQueue", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.cleanAllDeploymentQueue", method: "post" });
 		});
 
 	g_settings
@@ -9319,11 +8351,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.cleanDockerBuilder", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.cleanDockerBuilder", method: "post" });
 		});
 
 	g_settings
@@ -9335,11 +8363,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.cleanDockerPrune", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.cleanDockerPrune", method: "post" });
 		});
 
 	g_settings
@@ -9351,11 +8375,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.cleanMonitoring", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.cleanMonitoring", method: "post" });
 		});
 
 	g_settings
@@ -9367,11 +8387,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.cleanSSHPrivateKey", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.cleanSSHPrivateKey", method: "post" });
 		});
 
 	g_settings
@@ -9383,11 +8399,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.cleanStoppedContainers", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.cleanStoppedContainers", method: "post" });
 		});
 
 	g_settings
@@ -9399,11 +8411,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.cleanUnusedImages", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.cleanUnusedImages", method: "post" });
 		});
 
 	g_settings
@@ -9415,11 +8423,20 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.cleanUnusedVolumes", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.cleanUnusedVolumes", method: "post" });
+		});
+
+	g_settings
+		.command('fix-certificate-conflicts')
+		.description('settings fixCertificateConflicts')
+		.option('--serverId <value>', 'serverId')
+		.requiredOption('--hosts <value>', 'hosts')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("settings.fixCertificateConflicts", opts);
+			render(data, { json: jsonOutput, endpoint: "settings.fixCertificateConflicts", method: "post" });
 		});
 
 	g_settings
@@ -9431,11 +8448,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.getDockerDiskUsage", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.getDockerDiskUsage", method: "get" });
 		});
 
 	g_settings
@@ -9447,11 +8460,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.getDokployCloudIps", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.getDokployCloudIps", method: "get" });
 		});
 
 	g_settings
@@ -9463,11 +8472,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.getDokployVersion", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.getDokployVersion", method: "get" });
 		});
 
 	g_settings
@@ -9479,11 +8484,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.getIp", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.getIp", method: "get" });
 		});
 
 	g_settings
@@ -9495,11 +8496,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.getLogCleanupStatus", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.getLogCleanupStatus", method: "get" });
 		});
 
 	g_settings
@@ -9511,11 +8508,31 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.getOpenApiDocument", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.getOpenApiDocument", method: "get" });
+		});
+
+	g_settings
+		.command('get-panel-port-status')
+		.description('settings getPanelPortStatus')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("settings.getPanelPortStatus", opts);
+			render(data, { json: jsonOutput, endpoint: "settings.getPanelPortStatus", method: "get" });
+		});
+
+	g_settings
+		.command('get-post-hog-config')
+		.description('settings getPostHogConfig')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("settings.getPostHogConfig", opts);
+			render(data, { json: jsonOutput, endpoint: "settings.getPostHogConfig", method: "get" });
 		});
 
 	g_settings
@@ -9527,11 +8544,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.getReleaseTag", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.getReleaseTag", method: "get" });
+		});
+
+	g_settings
+		.command('get-traefik-overview')
+		.description('settings getTraefikOverview')
+		.option('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("settings.getTraefikOverview", opts);
+			render(data, { json: jsonOutput, endpoint: "settings.getTraefikOverview", method: "get" });
 		});
 
 	g_settings
@@ -9543,11 +8568,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.getTraefikPorts", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.getTraefikPorts", method: "get" });
 		});
 
 	g_settings
@@ -9559,11 +8580,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.getUpdateData", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.getUpdateData", method: "post" });
 		});
 
 	g_settings
@@ -9575,11 +8592,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.getWebServerSettings", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.getWebServerSettings", method: "get" });
 		});
 
 	g_settings
@@ -9591,11 +8604,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.haveActivateRequests", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.haveActivateRequests", method: "get" });
 		});
 
 	g_settings
@@ -9607,11 +8616,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.haveTraefikDashboardPortEnabled", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.haveTraefikDashboardPortEnabled", method: "get" });
 		});
 
 	g_settings
@@ -9623,11 +8628,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.health", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.health", method: "get" });
+		});
+
+	g_settings
+		.command('is-admin-present')
+		.description('settings isAdminPresent')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("settings.isAdminPresent", opts);
+			render(data, { json: jsonOutput, endpoint: "settings.isAdminPresent", method: "get" });
 		});
 
 	g_settings
@@ -9639,11 +8652,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.isCloud", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.isCloud", method: "get" });
 		});
 
 	g_settings
@@ -9655,11 +8664,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.isUserSubscribed", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.isUserSubscribed", method: "get" });
 		});
 
 	g_settings
@@ -9671,11 +8676,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.readDirectories", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.readDirectories", method: "get" });
 		});
 
 	g_settings
@@ -9687,11 +8688,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.readMiddlewareTraefikConfig", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.readMiddlewareTraefikConfig", method: "get" });
 		});
 
 	g_settings
@@ -9703,11 +8700,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.readTraefikConfig", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.readTraefikConfig", method: "get" });
 		});
 
 	g_settings
@@ -9719,11 +8712,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.readTraefikEnv", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.readTraefikEnv", method: "get" });
 		});
 
 	g_settings
@@ -9736,11 +8725,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.readTraefikFile", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.readTraefikFile", method: "get" });
 		});
 
 	g_settings
@@ -9752,11 +8737,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("settings.readWebServerTraefikConfig", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.readWebServerTraefikConfig", method: "get" });
 		});
 
 	g_settings
@@ -9768,11 +8749,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.reloadServer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.reloadServer", method: "post" });
 		});
 
 	g_settings
@@ -9784,11 +8761,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.reloadTraefik", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.reloadTraefik", method: "post" });
 		});
 
 	g_settings
@@ -9800,11 +8773,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.saveSSHPrivateKey", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.saveSSHPrivateKey", method: "post" });
 		});
 
 	g_settings
@@ -9816,11 +8785,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.setupGPU", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.setupGPU", method: "post" });
 		});
 
 	g_settings
@@ -9833,11 +8798,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enableDashboard"] != null) opts["enableDashboard"] = opts["enableDashboard"] === true || opts["enableDashboard"] === "true";
 			const data = await apiPost("settings.toggleDashboard", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.toggleDashboard", method: "post" });
+		});
+
+	g_settings
+		.command('toggle-panel-port')
+		.description('settings togglePanelPort')
+		.requiredOption('--enable', 'enable')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["enable"] != null) opts["enable"] = opts["enable"] === true || opts["enable"] === "true";
+			const data = await apiPost("settings.togglePanelPort", opts);
+			render(data, { json: jsonOutput, endpoint: "settings.togglePanelPort", method: "post" });
 		});
 
 	g_settings
@@ -9849,11 +8822,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enable"] != null) opts["enable"] = opts["enable"] === true || opts["enable"] === "true";
 			const data = await apiPost("settings.toggleRequests", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.toggleRequests", method: "post" });
 		});
 
 	g_settings
@@ -9865,11 +8834,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["buildsConcurrency"] != null) opts["buildsConcurrency"] = Number(opts["buildsConcurrency"]);
 			const data = await apiPost("settings.updateBuildsConcurrency", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateBuildsConcurrency", method: "post" });
 		});
 
 	g_settings
@@ -9882,11 +8847,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enableDockerCleanup"] != null) opts["enableDockerCleanup"] = opts["enableDockerCleanup"] === true || opts["enableDockerCleanup"] === "true";
 			const data = await apiPost("settings.updateDockerCleanup", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateDockerCleanup", method: "post" });
 		});
 
 	g_settings
@@ -9898,11 +8859,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enforceSSO"] != null) opts["enforceSSO"] = opts["enforceSSO"] === true || opts["enforceSSO"] === "true";
 			const data = await apiPost("settings.updateEnforceSSO", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateEnforceSSO", method: "post" });
 		});
 
 	g_settings
@@ -9914,11 +8871,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.updateLogCleanup", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateLogCleanup", method: "post" });
 		});
 
 	g_settings
@@ -9930,11 +8883,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.updateMiddlewareTraefikConfig", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateMiddlewareTraefikConfig", method: "post" });
 		});
 
 	g_settings
@@ -9946,11 +8895,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["remoteServersOnly"] != null) opts["remoteServersOnly"] = opts["remoteServersOnly"] === true || opts["remoteServersOnly"] === "true";
 			const data = await apiPost("settings.updateRemoteServersOnly", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateRemoteServersOnly", method: "post" });
 		});
 
 	g_settings
@@ -9962,11 +8907,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.updateServer", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateServer", method: "post" });
 		});
 
 	g_settings
@@ -9978,11 +8919,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.updateServerIp", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateServerIp", method: "post" });
+		});
+
+	g_settings
+		.command('update-traefik')
+		.description('settings updateTraefik')
+		.option('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("settings.updateTraefik", opts);
+			render(data, { json: jsonOutput, endpoint: "settings.updateTraefik", method: "post" });
 		});
 
 	g_settings
@@ -9994,11 +8943,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.updateTraefikConfig", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateTraefikConfig", method: "post" });
 		});
 
 	g_settings
@@ -10012,11 +8957,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.updateTraefikFile", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateTraefikFile", method: "post" });
 		});
 
 	g_settings
@@ -10029,11 +8970,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.updateTraefikPorts", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateTraefikPorts", method: "post" });
 		});
 
 	g_settings
@@ -10045,11 +8982,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.updateWebServerTraefikConfig", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.updateWebServerTraefikConfig", method: "post" });
 		});
 
 	g_settings
@@ -10062,11 +8995,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("settings.writeTraefikEnv", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "settings.writeTraefikEnv", method: "post" });
 		});
 	const g_sshKey = program.command('ssh-key').description('ssh-key commands');
 
@@ -10079,11 +9008,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("sshKey.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sshKey.all", method: "get" });
 		});
 
 	g_sshKey
@@ -10095,11 +9020,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("sshKey.allForApps", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sshKey.allForApps", method: "get" });
 		});
 
 	g_sshKey
@@ -10115,11 +9036,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("sshKey.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sshKey.create", method: "post" });
 		});
 
 	g_sshKey
@@ -10131,11 +9048,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("sshKey.generate", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sshKey.generate", method: "post" });
 		});
 
 	g_sshKey
@@ -10147,11 +9060,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("sshKey.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sshKey.one", method: "get" });
 		});
 
 	g_sshKey
@@ -10163,11 +9072,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("sshKey.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sshKey.remove", method: "post" });
 		});
 
 	g_sshKey
@@ -10182,11 +9087,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("sshKey.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sshKey.update", method: "post" });
 		});
 	const g_sso = program.command('sso').description('sso commands');
 
@@ -10199,11 +9100,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("sso.addTrustedOrigin", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sso.addTrustedOrigin", method: "post" });
 		});
 
 	g_sso
@@ -10215,11 +9112,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("sso.deleteProvider", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sso.deleteProvider", method: "post" });
 		});
 
 	g_sso
@@ -10231,11 +9124,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("sso.enforceSSO", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sso.enforceSSO", method: "get" });
 		});
 
 	g_sso
@@ -10247,11 +9136,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("sso.getTrustedOrigins", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sso.getTrustedOrigins", method: "get" });
 		});
 
 	g_sso
@@ -10263,11 +9148,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("sso.listProviders", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sso.listProviders", method: "get" });
 		});
 
 	g_sso
@@ -10279,11 +9160,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("sso.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sso.one", method: "get" });
 		});
 
 	g_sso
@@ -10301,11 +9178,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["overrideUserInfo"] != null) opts["overrideUserInfo"] = opts["overrideUserInfo"] === true || opts["overrideUserInfo"] === "true";
 			const data = await apiPost("sso.register", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sso.register", method: "post" });
 		});
 
 	g_sso
@@ -10317,11 +9190,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("sso.removeTrustedOrigin", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sso.removeTrustedOrigin", method: "post" });
 		});
 
 	g_sso
@@ -10333,11 +9202,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("sso.showSignInWithSSO", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sso.showSignInWithSSO", method: "get" });
 		});
 
 	g_sso
@@ -10355,11 +9220,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["overrideUserInfo"] != null) opts["overrideUserInfo"] = opts["overrideUserInfo"] === true || opts["overrideUserInfo"] === "true";
 			const data = await apiPost("sso.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sso.update", method: "post" });
 		});
 
 	g_sso
@@ -10372,11 +9233,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("sso.updateTrustedOrigin", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "sso.updateTrustedOrigin", method: "post" });
 		});
 	const g_stripe = program.command('stripe').description('stripe commands');
 
@@ -10389,11 +9246,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("stripe.canCreateMoreServers", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "stripe.canCreateMoreServers", method: "get" });
 		});
 
 	g_stripe
@@ -10403,17 +9256,15 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--productId <value>', 'productId')
 		.requiredOption('--serverQuantity <value>', 'serverQuantity')
 		.requiredOption('--isAnnual', 'isAnnual')
+		.option('--fromOnboarding', 'fromOnboarding')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["serverQuantity"] != null) opts["serverQuantity"] = Number(opts["serverQuantity"]);
 			if (opts["isAnnual"] != null) opts["isAnnual"] = opts["isAnnual"] === true || opts["isAnnual"] === "true";
+			if (opts["fromOnboarding"] != null) opts["fromOnboarding"] = opts["fromOnboarding"] === true || opts["fromOnboarding"] === "true";
 			const data = await apiPost("stripe.createCheckoutSession", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "stripe.createCheckoutSession", method: "post" });
 		});
 
 	g_stripe
@@ -10425,11 +9276,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("stripe.createCustomerPortalSession", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "stripe.createCustomerPortalSession", method: "post" });
 		});
 
 	g_stripe
@@ -10441,11 +9288,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("stripe.getBillingStatus", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "stripe.getBillingStatus", method: "get" });
 		});
 
 	g_stripe
@@ -10457,11 +9300,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("stripe.getCurrentPlan", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "stripe.getCurrentPlan", method: "get" });
 		});
 
 	g_stripe
@@ -10473,11 +9312,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("stripe.getInvoices", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "stripe.getInvoices", method: "get" });
 		});
 
 	g_stripe
@@ -10489,27 +9324,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("stripe.getProducts", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
-		});
-
-	g_stripe
-		.command('start-free-trial')
-		.description('stripe startFreeTrial')
-		
-		.option('--json', 'Output raw JSON')
-		.action(async (opts: Record<string, any>) => {
-			const jsonOutput = opts.json; delete opts.json;
-
-			const data = await apiPost("stripe.startFreeTrial", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "stripe.getProducts", method: "get" });
 		});
 
 	g_stripe
@@ -10521,11 +9336,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
 			const data = await apiPost("stripe.updateInvoiceNotifications", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "stripe.updateInvoiceNotifications", method: "post" });
 		});
 
 	g_stripe
@@ -10540,11 +9351,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["serverQuantity"] != null) opts["serverQuantity"] = Number(opts["serverQuantity"]);
 			if (opts["isAnnual"] != null) opts["isAnnual"] = opts["isAnnual"] === true || opts["isAnnual"] === "true";
 			const data = await apiPost("stripe.upgradeSubscription", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "stripe.upgradeSubscription", method: "post" });
 		});
 	const g_swarm = program.command('swarm').description('swarm commands');
 
@@ -10557,11 +9364,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("swarm.getContainerStats", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "swarm.getContainerStats", method: "get" });
 		});
 
 	g_swarm
@@ -10573,11 +9376,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("swarm.getNodeApps", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "swarm.getNodeApps", method: "get" });
 		});
 
 	g_swarm
@@ -10590,11 +9389,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("swarm.getNodeInfo", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "swarm.getNodeInfo", method: "get" });
 		});
 
 	g_swarm
@@ -10606,11 +9401,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("swarm.getNodes", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "swarm.getNodes", method: "get" });
 		});
 	const g_tag = program.command('tag').description('tag commands');
 
@@ -10623,11 +9414,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("tag.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "tag.all", method: "get" });
 		});
 
 	g_tag
@@ -10640,11 +9427,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("tag.assignToProject", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "tag.assignToProject", method: "post" });
 		});
 
 	g_tag
@@ -10657,11 +9440,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("tag.bulkAssign", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "tag.bulkAssign", method: "post" });
 		});
 
 	g_tag
@@ -10674,11 +9453,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("tag.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "tag.create", method: "post" });
 		});
 
 	g_tag
@@ -10690,11 +9465,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("tag.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "tag.one", method: "get" });
 		});
 
 	g_tag
@@ -10706,11 +9477,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("tag.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "tag.remove", method: "post" });
 		});
 
 	g_tag
@@ -10723,11 +9490,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("tag.removeFromProject", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "tag.removeFromProject", method: "post" });
 		});
 
 	g_tag
@@ -10743,11 +9506,164 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("tag.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "tag.update", method: "post" });
+		});
+	const g_telemetryProvider = program.command('telemetry-provider').description('telemetry-provider commands');
+
+	g_telemetryProvider
+		.command('all')
+		.description('telemetryProvider all')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("telemetryProvider.all", opts);
+			render(data, { json: jsonOutput, endpoint: "telemetryProvider.all", method: "get" });
+		});
+
+	g_telemetryProvider
+		.command('available-types')
+		.description('telemetryProvider availableTypes')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("telemetryProvider.availableTypes", opts);
+			render(data, { json: jsonOutput, endpoint: "telemetryProvider.availableTypes", method: "get" });
+		});
+
+	g_telemetryProvider
+		.command('create')
+		.description('telemetryProvider create')
+		.requiredOption('--name <value>', 'name')
+		.requiredOption('--providerType <value>', 'providerType (loki, datadog, betterstack, elasticsearch, splunk_hec, aws_cloudwatch, prometheus_remote_write, new_relic, influxdb)')
+		.requiredOption('--signals <value>', 'signals')
+		.option('--endpoint <value>', 'endpoint')
+		.option('--apiKey <value>', 'apiKey')
+		.option('--apiSecret <value>', 'apiSecret')
+		.option('--extraConfig <value>', 'extraConfig')
+		.option('--enabled', 'enabled')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
+			const data = await apiPost("telemetryProvider.create", opts);
+			render(data, { json: jsonOutput, endpoint: "telemetryProvider.create", method: "post" });
+		});
+
+	g_telemetryProvider
+		.command('deploy-on-server')
+		.description('telemetryProvider deployOnServer')
+		.option('--serverId <value>', 'serverId')
+		.requiredOption('--providerIds <value>', 'providerIds')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("telemetryProvider.deployOnServer", opts);
+			render(data, { json: jsonOutput, endpoint: "telemetryProvider.deployOnServer", method: "post" });
+		});
+
+	g_telemetryProvider
+		.command('one')
+		.description('telemetryProvider one')
+		.requiredOption('--telemetryProviderId <value>', 'telemetryProviderId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("telemetryProvider.one", opts);
+			render(data, { json: jsonOutput, endpoint: "telemetryProvider.one", method: "get" });
+		});
+
+	g_telemetryProvider
+		.command('remove')
+		.description('telemetryProvider remove')
+		.requiredOption('--telemetryProviderId <value>', 'telemetryProviderId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("telemetryProvider.remove", opts);
+			render(data, { json: jsonOutput, endpoint: "telemetryProvider.remove", method: "post" });
+		});
+
+	g_telemetryProvider
+		.command('remove-on-server')
+		.description('telemetryProvider removeOnServer')
+		.option('--serverId <value>', 'serverId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("telemetryProvider.removeOnServer", opts);
+			render(data, { json: jsonOutput, endpoint: "telemetryProvider.removeOnServer", method: "post" });
+		});
+
+	g_telemetryProvider
+		.command('server-status')
+		.description('telemetryProvider serverStatus')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("telemetryProvider.serverStatus", opts);
+			render(data, { json: jsonOutput, endpoint: "telemetryProvider.serverStatus", method: "get" });
+		});
+
+	g_telemetryProvider
+		.command('test-connection')
+		.description('telemetryProvider testConnection')
+		.option('--name <value>', 'name')
+		.requiredOption('--providerType <value>', 'providerType (loki, datadog, betterstack, elasticsearch, splunk_hec, aws_cloudwatch, prometheus_remote_write, new_relic, influxdb)')
+		.requiredOption('--signals <value>', 'signals')
+		.option('--endpoint <value>', 'endpoint')
+		.option('--apiKey <value>', 'apiKey')
+		.option('--apiSecret <value>', 'apiSecret')
+		.option('--extraConfig <value>', 'extraConfig')
+		.option('--enabled', 'enabled')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
+			const data = await apiPost("telemetryProvider.testConnection", opts);
+			render(data, { json: jsonOutput, endpoint: "telemetryProvider.testConnection", method: "post" });
+		});
+
+	g_telemetryProvider
+		.command('test-connection-by-id')
+		.description('telemetryProvider testConnectionById')
+		.requiredOption('--telemetryProviderId <value>', 'telemetryProviderId')
+		.option('--signals <value>', 'signals')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("telemetryProvider.testConnectionById", opts);
+			render(data, { json: jsonOutput, endpoint: "telemetryProvider.testConnectionById", method: "post" });
+		});
+
+	g_telemetryProvider
+		.command('update')
+		.description('telemetryProvider update')
+		.option('--name <value>', 'name')
+		.option('--providerType <value>', 'providerType (loki, datadog, betterstack, elasticsearch, splunk_hec, aws_cloudwatch, prometheus_remote_write, new_relic, influxdb)')
+		.option('--signals <value>', 'signals')
+		.option('--endpoint <value>', 'endpoint')
+		.option('--apiKey <value>', 'apiKey')
+		.option('--apiSecret <value>', 'apiSecret')
+		.option('--extraConfig <value>', 'extraConfig')
+		.option('--enabled', 'enabled')
+		.requiredOption('--telemetryProviderId <value>', 'telemetryProviderId')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
+			const data = await apiPost("telemetryProvider.update", opts);
+			render(data, { json: jsonOutput, endpoint: "telemetryProvider.update", method: "post" });
 		});
 	const g_user = program.command('user').description('user commands');
 
@@ -10760,11 +9676,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.all", method: "get" });
 		});
 
 	g_user
@@ -10802,11 +9714,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["canDeleteEnvironments"] != null) opts["canDeleteEnvironments"] = opts["canDeleteEnvironments"] === true || opts["canDeleteEnvironments"] === "true";
 			if (opts["canCreateEnvironments"] != null) opts["canCreateEnvironments"] = opts["canCreateEnvironments"] === true || opts["canCreateEnvironments"] === "true";
 			const data = await apiPost("user.assignPermissions", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.assignPermissions", method: "post" });
 		});
 
 	g_user
@@ -10818,11 +9726,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.checkUserOrganizations", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.checkUserOrganizations", method: "get" });
 		});
 
 	g_user
@@ -10849,11 +9753,7 @@ export function registerGeneratedCommands(program: Command) {
 			if (opts["refillAmount"] != null) opts["refillAmount"] = Number(opts["refillAmount"]);
 			if (opts["refillInterval"] != null) opts["refillInterval"] = Number(opts["refillInterval"]);
 			const data = await apiPost("user.createApiKey", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.createApiKey", method: "post" });
 		});
 
 	g_user
@@ -10867,11 +9767,31 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("user.createUserWithCredentials", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.createUserWithCredentials", method: "post" });
+		});
+
+	g_user
+		.command('delete-account')
+		.description('user deleteAccount')
+		.requiredOption('--code <value>', 'code')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("user.deleteAccount", opts);
+			render(data, { json: jsonOutput, endpoint: "user.deleteAccount", method: "post" });
+		});
+
+	g_user
+		.command('delete-account-by-email')
+		.description('user deleteAccountByEmail')
+		.requiredOption('--email <value>', 'email')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("user.deleteAccountByEmail", opts);
+			render(data, { json: jsonOutput, endpoint: "user.deleteAccountByEmail", method: "post" });
 		});
 
 	g_user
@@ -10883,11 +9803,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("user.deleteApiKey", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.deleteApiKey", method: "post" });
 		});
 
 	g_user
@@ -10899,11 +9815,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("user.generateToken", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.generateToken", method: "post" });
 		});
 
 	g_user
@@ -10915,11 +9827,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.get", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.get", method: "get" });
 		});
 
 	g_user
@@ -10931,11 +9839,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.getBackups", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.getBackups", method: "get" });
 		});
 
 	g_user
@@ -10947,11 +9851,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.getBookmarkedTemplates", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.getBookmarkedTemplates", method: "get" });
 		});
 
 	g_user
@@ -10966,11 +9866,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.getContainerMetrics", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.getContainerMetrics", method: "get" });
 		});
 
 	g_user
@@ -10982,11 +9878,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.getInvitations", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.getInvitations", method: "get" });
 		});
 
 	g_user
@@ -10998,11 +9890,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.getMetricsToken", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.getMetricsToken", method: "get" });
 		});
 
 	g_user
@@ -11014,11 +9902,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.getPermissions", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.getPermissions", method: "get" });
 		});
 
 	g_user
@@ -11030,11 +9914,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.getServerMetrics", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.getServerMetrics", method: "get" });
 		});
 
 	g_user
@@ -11046,11 +9926,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.getUserByToken", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.getUserByToken", method: "get" });
+		});
+
+	g_user
+		.command('has-password')
+		.description('user hasPassword')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("user.hasPassword", opts);
+			render(data, { json: jsonOutput, endpoint: "user.hasPassword", method: "get" });
 		});
 
 	g_user
@@ -11062,11 +9950,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.haveRootAccess", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.haveRootAccess", method: "get" });
 		});
 
 	g_user
@@ -11078,11 +9962,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.listPasskeys", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.listPasskeys", method: "get" });
 		});
 
 	g_user
@@ -11094,11 +9974,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.listSessions", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.listSessions", method: "get" });
 		});
 
 	g_user
@@ -11110,11 +9986,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.one", method: "get" });
 		});
 
 	g_user
@@ -11126,11 +9998,19 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("user.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.remove", method: "post" });
+		});
+
+	g_user
+		.command('request-account-deletion-code')
+		.description('user requestAccountDeletionCode')
+		.option('--password <value>', 'password')
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiPost("user.requestAccountDeletionCode", opts);
+			render(data, { json: jsonOutput, endpoint: "user.requestAccountDeletionCode", method: "post" });
 		});
 
 	g_user
@@ -11142,11 +10022,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("user.revokeSession", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.revokeSession", method: "post" });
 		});
 
 	g_user
@@ -11159,11 +10035,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("user.sendInvitation", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.sendInvitation", method: "post" });
 		});
 
 	g_user
@@ -11175,11 +10047,31 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("user.session", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.session", method: "get" });
+		});
+
+	g_user
+		.command('sign-in-requirement-orgs')
+		.description('user signInRequirementOrgs')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("user.signInRequirementOrgs", opts);
+			render(data, { json: jsonOutput, endpoint: "user.signInRequirementOrgs", method: "get" });
+		});
+
+	g_user
+		.command('sign-in-requirement-status')
+		.description('user signInRequirementStatus')
+		
+		.option('--json', 'Output raw JSON')
+		.action(async (opts: Record<string, any>) => {
+			const jsonOutput = opts.json; delete opts.json;
+
+			const data = await apiGet("user.signInRequirementStatus", opts);
+			render(data, { json: jsonOutput, endpoint: "user.signInRequirementStatus", method: "get" });
 		});
 
 	g_user
@@ -11191,59 +10083,25 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("user.toggleTemplateBookmark", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.toggleTemplateBookmark", method: "post" });
 		});
 
 	g_user
 		.command('update')
 		.description('user update')
-		.option('--id <value>', 'id')
-		.option('--firstName <value>', 'firstName')
-		.option('--lastName <value>', 'lastName')
-		.option('--isRegistered', 'isRegistered')
-		.option('--expirationDate <value>', 'expirationDate')
-		.option('--createdAt2 <value>', 'createdAt2')
-		.option('--createdAt <value>', 'createdAt')
-		.option('--twoFactorEnabled', 'twoFactorEnabled')
-		.option('--email <value>', 'email')
-		.option('--emailVerified', 'emailVerified')
 		.option('--image <value>', 'image')
-		.option('--banned', 'banned')
-		.option('--banReason <value>', 'banReason')
-		.option('--banExpires <value>', 'banExpires')
-		.option('--updatedAt <value>', 'updatedAt')
-		.option('--enablePaidFeatures', 'enablePaidFeatures')
 		.option('--allowImpersonation', 'allowImpersonation')
-		.option('--enableEnterpriseFeatures', 'enableEnterpriseFeatures')
-		.option('--licenseKey <value>', 'licenseKey')
-		.option('--stripeCustomerId <value>', 'stripeCustomerId')
-		.option('--stripeSubscriptionId <value>', 'stripeSubscriptionId')
-		.option('--serversQuantity <value>', 'serversQuantity')
-		.option('--sendInvoiceNotifications', 'sendInvoiceNotifications')
+		.option('--email <value>', 'email')
 		.option('--password <value>', 'password')
 		.option('--currentPassword <value>', 'currentPassword')
+		.option('--firstName <value>', 'firstName')
+		.option('--lastName <value>', 'lastName')
 		.option('--json', 'Output raw JSON')
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
-			if (opts["isRegistered"] != null) opts["isRegistered"] = opts["isRegistered"] === true || opts["isRegistered"] === "true";
-			if (opts["twoFactorEnabled"] != null) opts["twoFactorEnabled"] = opts["twoFactorEnabled"] === true || opts["twoFactorEnabled"] === "true";
-			if (opts["emailVerified"] != null) opts["emailVerified"] = opts["emailVerified"] === true || opts["emailVerified"] === "true";
-			if (opts["banned"] != null) opts["banned"] = opts["banned"] === true || opts["banned"] === "true";
-			if (opts["enablePaidFeatures"] != null) opts["enablePaidFeatures"] = opts["enablePaidFeatures"] === true || opts["enablePaidFeatures"] === "true";
 			if (opts["allowImpersonation"] != null) opts["allowImpersonation"] = opts["allowImpersonation"] === true || opts["allowImpersonation"] === "true";
-			if (opts["enableEnterpriseFeatures"] != null) opts["enableEnterpriseFeatures"] = opts["enableEnterpriseFeatures"] === true || opts["enableEnterpriseFeatures"] === "true";
-			if (opts["serversQuantity"] != null) opts["serversQuantity"] = Number(opts["serversQuantity"]);
-			if (opts["sendInvoiceNotifications"] != null) opts["sendInvoiceNotifications"] = opts["sendInvoiceNotifications"] === true || opts["sendInvoiceNotifications"] === "true";
 			const data = await apiPost("user.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "user.update", method: "post" });
 		});
 	const g_vaultProvider = program.command('vault-provider').description('vault-provider commands');
 
@@ -11256,11 +10114,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("vaultProvider.all", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "vaultProvider.all", method: "get" });
 		});
 
 	g_vaultProvider
@@ -11274,11 +10128,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("vaultProvider.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "vaultProvider.create", method: "post" });
 		});
 
 	g_vaultProvider
@@ -11292,11 +10142,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("vaultProvider.listSecretNames", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "vaultProvider.listSecretNames", method: "get" });
 		});
 
 	g_vaultProvider
@@ -11308,11 +10154,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("vaultProvider.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "vaultProvider.one", method: "get" });
 		});
 
 	g_vaultProvider
@@ -11324,11 +10166,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("vaultProvider.remove", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "vaultProvider.remove", method: "post" });
 		});
 
 	g_vaultProvider
@@ -11341,11 +10179,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("vaultProvider.testConnection", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "vaultProvider.testConnection", method: "post" });
 		});
 
 	g_vaultProvider
@@ -11360,11 +10194,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("vaultProvider.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "vaultProvider.update", method: "post" });
 		});
 	const g_volumeBackups = program.command('volume-backups').description('volume-backups commands');
 
@@ -11375,12 +10205,11 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--volumeName <value>', 'volumeName')
 		.requiredOption('--prefix <value>', 'prefix')
 		.option('--serviceType <value>', 'serviceType (application, postgres, mysql, mariadb, mongo, redis, compose, libsql)')
-		.option('--appName <value>', 'appName')
 		.option('--serviceName <value>', 'serviceName')
 		.option('--turnOff', 'turnOff')
 		.requiredOption('--cronExpression <value>', 'cronExpression')
 		.option('--keepLatestCount <value>', 'keepLatestCount')
-		.option('--enabled', 'enabled')
+		.option('--enabled <value>', 'enabled')
 		.option('--applicationId <value>', 'applicationId')
 		.option('--postgresId <value>', 'postgresId')
 		.option('--mariadbId <value>', 'mariadbId')
@@ -11395,14 +10224,8 @@ export function registerGeneratedCommands(program: Command) {
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["turnOff"] != null) opts["turnOff"] = opts["turnOff"] === true || opts["turnOff"] === "true";
-			if (opts["keepLatestCount"] != null) opts["keepLatestCount"] = Number(opts["keepLatestCount"]);
-			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
 			const data = await apiPost("volumeBackups.create", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "volumeBackups.create", method: "post" });
 		});
 
 	g_volumeBackups
@@ -11414,11 +10237,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("volumeBackups.delete", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "volumeBackups.delete", method: "post" });
 		});
 
 	g_volumeBackups
@@ -11431,11 +10250,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("volumeBackups.list", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "volumeBackups.list", method: "get" });
 		});
 
 	g_volumeBackups
@@ -11447,11 +10262,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("volumeBackups.one", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "volumeBackups.one", method: "get" });
 		});
 
 	g_volumeBackups
@@ -11463,11 +10274,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("volumeBackups.runManually", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "volumeBackups.runManually", method: "post" });
 		});
 
 	g_volumeBackups
@@ -11477,12 +10284,11 @@ export function registerGeneratedCommands(program: Command) {
 		.requiredOption('--volumeName <value>', 'volumeName')
 		.requiredOption('--prefix <value>', 'prefix')
 		.option('--serviceType <value>', 'serviceType (application, postgres, mysql, mariadb, mongo, redis, compose, libsql)')
-		.option('--appName <value>', 'appName')
 		.option('--serviceName <value>', 'serviceName')
 		.option('--turnOff', 'turnOff')
 		.requiredOption('--cronExpression <value>', 'cronExpression')
 		.option('--keepLatestCount <value>', 'keepLatestCount')
-		.option('--enabled', 'enabled')
+		.option('--enabled <value>', 'enabled')
 		.option('--applicationId <value>', 'applicationId')
 		.option('--postgresId <value>', 'postgresId')
 		.option('--mariadbId <value>', 'mariadbId')
@@ -11498,14 +10304,8 @@ export function registerGeneratedCommands(program: Command) {
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 			if (opts["turnOff"] != null) opts["turnOff"] = opts["turnOff"] === true || opts["turnOff"] === "true";
-			if (opts["keepLatestCount"] != null) opts["keepLatestCount"] = Number(opts["keepLatestCount"]);
-			if (opts["enabled"] != null) opts["enabled"] = opts["enabled"] === true || opts["enabled"] === "true";
 			const data = await apiPost("volumeBackups.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "volumeBackups.update", method: "post" });
 		});
 	const g_whitelabeling = program.command('whitelabeling').description('whitelabeling commands');
 
@@ -11518,11 +10318,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("whitelabeling.get", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "whitelabeling.get", method: "get" });
 		});
 
 	g_whitelabeling
@@ -11534,11 +10330,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiGet("whitelabeling.getPublic", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "whitelabeling.getPublic", method: "get" });
 		});
 
 	g_whitelabeling
@@ -11550,11 +10342,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("whitelabeling.reset", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "whitelabeling.reset", method: "post" });
 		});
 
 	g_whitelabeling
@@ -11566,10 +10354,6 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			const data = await apiPost("whitelabeling.update", opts);
-			if (jsonOutput) {
-				console.log(JSON.stringify(data, null, 2));
-			} else {
-				printOutput(data);
-			}
+			render(data, { json: jsonOutput, endpoint: "whitelabeling.update", method: "post" });
 		});
 }

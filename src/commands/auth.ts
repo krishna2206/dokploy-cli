@@ -1,7 +1,10 @@
 import axios from "axios";
 import chalk from "chalk";
 import type { Command } from "commander";
-import { setProfile } from "../config.js";
+import { getConfigPath, setProfile } from "../config.js";
+import { describeError, printFriendlyError } from "../ui/errors.js";
+import { withSpinner } from "../ui/spinner.js";
+import { canAnimate, color, symbols } from "../ui/style.js";
 
 export interface AuthOptions {
 	url: string;
@@ -15,19 +18,22 @@ export async function handleAddProfile(
 ): Promise<void> {
 	const url = opts.url.replace(/\/+$/, "");
 	const token = opts.token.trim();
+	const pretty = canAnimate();
+	const headers = {
+		"x-api-key": token,
+		"Content-Type": "application/json",
+	};
 
-	console.log(
-		chalk.blue(`Validating credentials for profile '${profileName}'...`),
-	);
+	if (!pretty) {
+		console.log(
+			chalk.blue(`Validating credentials for profile '${profileName}'...`),
+		);
+	}
 
 	try {
-		const userRes = await axios.get(`${url}/api/user.get`, {
-			headers: {
-				"x-api-key": token,
-				"Content-Type": "application/json",
-			},
-			timeout: 10000,
-		});
+		const userRes = await withSpinner(`Verifying credentials with ${url}`, () =>
+			axios.get(`${url}/api/user.get`, { headers, timeout: 10000 }),
+		);
 
 		const userData = userRes.data;
 		const organizationId = userData?.organizationId;
@@ -38,16 +44,13 @@ export async function handleAddProfile(
 		if (organizationId) {
 			try {
 				const orgRes = await axios.get(`${url}/api/organization.one`, {
-					headers: {
-						"x-api-key": token,
-						"Content-Type": "application/json",
-					},
+					headers,
 					params: { organizationId },
 					timeout: 10000,
 				});
 				organizationName = orgRes.data?.name;
 			} catch {
-				// Non-fatal if organization details cannot be fetched
+				// The profile still works without the organization's display name.
 			}
 		}
 
@@ -64,25 +67,47 @@ export async function handleAddProfile(
 			opts.use ?? true,
 		);
 
+		if (!pretty) {
+			console.log(
+				chalk.green(`Authenticated successfully for profile '${profileName}'.`),
+			);
+			if (organizationName || organizationId) {
+				console.log(
+					`  Organization: ${organizationName || "-"} (ID: ${organizationId || "-"})`,
+				);
+			}
+			if (userEmail) console.log(`  User:         ${userEmail}`);
+			if (role) console.log(`  Role:         ${role}`);
+			return;
+		}
+
+		const who = userEmail ? ` as ${userEmail}${role ? ` (${role})` : ""}` : "";
 		console.log(
-			chalk.green(
-				`Authenticated successfully for profile '${chalk.bold(profileName)}'.`,
+			`${color.success(symbols.success)} ${color.strong("Authenticated")}${who}`,
+		);
+		console.log(color.muted(`  Profile      ${profileName}`));
+		console.log(
+			color.muted(
+				`  Organization ${organizationName || "-"} (${organizationId || "-"})`,
 			),
 		);
-		if (organizationName || organizationId) {
-			console.log(
-				`  Organization: ${chalk.cyan(organizationName || "-")} (ID: ${organizationId || "-"})`,
-			);
-		}
-		if (userEmail) {
-			console.log(`  User:         ${userEmail}`);
-		}
-		if (role) {
-			console.log(`  Role:         ${role}`);
-		}
+		console.log(color.muted(`  Server       ${url}`));
+		console.log(color.muted(`  Saved to     ${getConfigPath()}`));
 	} catch (error: any) {
-		const msg = error.response?.data?.message || error.message;
-		console.error(chalk.red(`Authentication failed: ${msg}`));
+		if (!pretty) {
+			const msg = error.response?.data?.message || error.message;
+			console.error(chalk.red(`Authentication failed: ${msg}`));
+			process.exit(1);
+		}
+		const friendly = describeError(error);
+		printFriendlyError({
+			...friendly,
+			title: `Authentication failed: ${friendly.title}`,
+			hints:
+				friendly.status === 401
+					? ["Check the API key. You can create one in the Dokploy dashboard."]
+					: friendly.hints,
+		});
 		process.exit(1);
 	}
 }
@@ -107,8 +132,7 @@ export function registerAuthCommand(program: Command) {
 					);
 					process.exit(1);
 				}
-				const profileName = name || "default";
-				await handleAddProfile(profileName, {
+				await handleAddProfile(name || "default", {
 					url: opts.url,
 					token: opts.token,
 					use: opts.use ?? true,
